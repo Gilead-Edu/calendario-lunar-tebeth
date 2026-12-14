@@ -1,0 +1,2774 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Curso Gilead — Astrologia Qabbalística: Ciclos Sideral e Sinódico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Nocturne style tokens */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.09), transparent 48%);
+      --sky-glow: radial-gradient(circle at 12% 85%, rgba(124, 196, 232, 0.06), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--data-3) 12%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 12%, transparent);
+
+      /* 3. Shared foundation tokens */
+      --positive: #52d19c;
+      --warning: #dfaa5b;
+      --focus: #dfaa5b;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.5rem, 1.45rem + 4vw, 4.5rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 2vw, 2.625rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-medium: 320ms;
+      --dur-long: 480ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 { font-size: var(--display-size); }
+    h2 { font-size: var(--headline-size); }
+    h3 { font-size: var(--subhead-size); }
+    h1 em, h2 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    p.muted {
+      color: var(--on-surface-variant);
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .mono-num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    .serif-stat {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+      color: var(--on-surface);
+    }
+
+    /* Container */
+    .shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+    }
+    .shell * { min-width: 0; }
+
+    /* Observatory Masthead */
+    .masthead {
+      background-color: var(--surface-container-low);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) 0;
+    }
+    .masthead-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .brand-sigil {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      line-height: 1.1;
+    }
+    .brand-sub {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .page-index-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .nav-chapter {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .nav-chapter:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      box-shadow: 0 0 0 1px var(--outline);
+    }
+    .nav-chapter .num {
+      color: var(--primary);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 38%, transparent);
+    }
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--positive);
+      border-color: color-mix(in srgb, var(--positive) 38%, transparent);
+    }
+
+    /* Panels & Observation Wells */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+
+    /* Section Architecture (5 Pages in Continuous Scroll) */
+    .page-chapter {
+      padding: var(--space-2xl) 0;
+      border-bottom: var(--hairline);
+      position: relative;
+    }
+    .page-chapter:last-of-type {
+      border-bottom: none;
+    }
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow), var(--sky-glow);
+      padding: var(--space-2xl) 0 var(--space-xl);
+      border-bottom: var(--hairline);
+    }
+    .chapter-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xl);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .chapter-head-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .chapter-lede {
+      font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin-top: var(--space-sm);
+      margin-bottom: 0;
+    }
+
+    /* Grid layouts */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+    .metric-tile {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .metric-tile .val {
+      font-family: var(--font-headline);
+      font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem);
+      font-weight: 500;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .metric-tile .note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container-high);
+      box-shadow: 0 0 0 1px var(--outline);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+      color: var(--on-primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .btn-sky {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border-color: color-mix(in srgb, var(--tertiary) 45%, transparent);
+    }
+    .btn-sky:hover {
+      background: color-mix(in srgb, var(--tertiary) 22%, transparent);
+    }
+    .btn-sm {
+      min-height: 38px;
+      padding: 0 var(--space-sm);
+      font-size: 0.75rem;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Forms & Inputs */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .field input,
+    .field select {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      width: 100%;
+      transition: box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .field select {
+      padding-right: var(--space-xl);
+    }
+    .field input:hover,
+    .field select:hover {
+      background: var(--surface-container-low);
+    }
+    .field input:focus-visible,
+    .field select:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+    .field-range {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    th, td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      text-align: left;
+      vertical-align: top;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      background: var(--surface-container-low);
+      font-weight: 500;
+    }
+    td.num, th.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Callouts */
+    .callout {
+      border-left: 3px solid var(--primary);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      margin: var(--space-lg) 0;
+    }
+    .callout-sky {
+      border-left-color: var(--tertiary);
+    }
+    .callout-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    .callout-sky .callout-title {
+      color: var(--tertiary);
+    }
+
+    /* Kislev 29-Day Lunar Matrix */
+    .kislev-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .kislev-weekday {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      text-align: center;
+      padding: var(--space-xs);
+      border-bottom: var(--hairline);
+    }
+    .kislev-weekday.is-yom-rishon {
+      color: var(--primary);
+    }
+    .lunar-day-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      min-height: 92px;
+      padding: var(--space-sm);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .lunar-day-btn:hover {
+      background: var(--surface-container-high);
+      box-shadow: 0 0 0 1px var(--outline);
+    }
+    .lunar-day-btn.is-yom-rishon {
+      background: var(--surface-container-low);
+      box-shadow: inset 0 2px 0 var(--primary);
+    }
+    .lunar-day-btn.is-today {
+      box-shadow: inset 0 0 0 1px var(--tertiary);
+    }
+    .lunar-day-btn.is-selected {
+      background: var(--primary-container);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .lunar-day-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .lunar-day-num {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 500;
+      line-height: 1;
+      color: var(--on-surface);
+    }
+    .lunar-day-btn.is-yom-rishon .lunar-day-num {
+      color: var(--primary);
+    }
+    .lunar-greg {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--tertiary);
+    }
+    .lunar-tag {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      line-height: 1.2;
+    }
+    .lunar-day-btn.is-yom-rishon .lunar-tag {
+      color: var(--on-primary-container);
+    }
+    .no-day-30-slot {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-height: 92px;
+      padding: var(--space-sm);
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      gap: var(--space-xs);
+    }
+
+    /* Interactive SVG diagrams */
+    .svg-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 340px;
+    }
+    .svg-well svg {
+      width: 100%;
+      height: auto;
+      max-width: 440px;
+      display: block;
+    }
+
+    /* Tree of Life & Sefirot interactive nodes */
+    .sefira-node {
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .sefira-node circle.sefira-ring {
+      fill: var(--surface-container);
+      stroke: var(--outline);
+      stroke-width: 1.5;
+      transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out);
+    }
+    .sefira-node:hover circle.sefira-ring {
+      fill: var(--surface-container-high);
+      stroke: var(--tertiary);
+    }
+    .sefira-node.is-active circle.sefira-ring {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+      stroke-width: 2.5;
+    }
+    .sefira-path {
+      stroke: var(--outline-variant);
+      stroke-width: 1.5;
+    }
+    .sefira-path.is-lit {
+      stroke: var(--primary);
+      stroke-width: 2;
+    }
+
+    /* PaRDeS interactive pills */
+    .pardes-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .pardes-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Converter Result Layers */
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kv-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--hairline);
+    }
+    .kv-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .kv-k {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .kv-v {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .kv-v.brass { color: var(--primary); }
+    .kv-v.sky { color: var(--tertiary); }
+    .kv-v.mint { color: var(--positive); }
+
+    /* Saved Profiles List */
+    .saved-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+    .inline-status {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--positive);
+      min-height: 1.4em;
+    }
+    .inline-status.is-error {
+      color: var(--error);
+    }
+
+    /* Gematria keys */
+    .hebrew-keyboard {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .heb-key {
+      min-width: 44px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-body);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .heb-key:hover {
+      background: var(--surface-container-high);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .heb-key .g-val {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--primary);
+    }
+
+    /* Progressive disclosure */
+    details.method-drawer {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      margin-top: var(--space-md);
+    }
+    details.method-drawer summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    details.method-drawer[open] summary {
+      margin-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--surface-container-low);
+      border-top: var(--hairline);
+      padding: var(--space-2xl) 0;
+    }
+
+    /* Scroll reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-medium) var(--ease-out), transform var(--dur-medium) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .split-grid,
+      .split-equal {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .shell {
+        padding: 0 var(--space-md);
+      }
+      .kislev-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .kislev-weekday {
+        display: none;
+      }
+      .page-index-nav {
+        width: 100%;
+      }
+      .nav-chapter {
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Observatório Masthead (Static header with 5-Page Index) -->
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <div class="brand-mark">
+        <svg class="brand-sigil" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" fill="none" stroke="var(--outline)" stroke-width="1.2"/>
+          <circle cx="20" cy="20" r="12" fill="none" stroke="var(--primary)" stroke-width="1" stroke-dasharray="2 3"/>
+          <path d="M23 11 A9 9 0 1 0 23 29 A6.8 9 0 1 1 23 11 Z" fill="var(--primary)"/>
+          <circle cx="29" cy="14" r="1.5" fill="var(--tertiary)"/>
+        </svg>
+        <div>
+          <div class="brand-title">Curso Gilead</div>
+          <div class="brand-sub">Astrologia Qabbalística • Sideral &amp; Sinódica</div>
+        </div>
+      </div>
+
+      <nav class="page-index-nav" aria-label="Navegação das cinco páginas">
+        <a class="nav-chapter" href="#pagina-1"><span class="num">01</span> Portal</a>
+        <a class="nav-chapter" href="#pagina-2"><span class="num">02</span> Calendário Kislev</a>
+        <a class="nav-chapter" href="#pagina-3"><span class="num">03</span> Sideral &amp; Tropical</a>
+        <a class="nav-chapter" href="#pagina-4"><span class="num">04</span> Conversor</a>
+        <a class="nav-chapter" href="#pagina-5"><span class="num">05</span> Análise Qabbalística</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================================================================
+         PÁGINA 1 — PORTAL DA ASTROLOGIA QABBALÍSTICA
+         ================================================================ -->
+    <section id="pagina-1" class="hero-header">
+      <div class="shell">
+        <div class="hero-grid">
+          <div>
+            <div class="btn-group" style="margin-bottom: var(--space-md);">
+              <span class="badge badge-brass">Página 01 • Portal</span>
+              <span class="badge">Observatório: 01/12/2026 • Dia 22 de Kislev</span>
+            </div>
+            <h1>O Cosmos como <em>Livro do Tempo</em></h1>
+            <p class="deck-brass" style="margin-top: var(--space-sm); margin-bottom: var(--space-md);">
+              Astronomia Lunar • Movimento Sideral • Movimento Sinódico • Qabbalah
+            </p>
+            <p>
+              A Astrologia Qabbalística do Curso Gilead integra observação astronômica, calendário lunar hebraico e hermenêutica simbólica. Em vez de tratar o mapa celeste como sentença determinista, a metodologia separa rigorosamente os dados físicos do céu, as convenções calendáricas próprias e as camadas de leitura espiritual.
+            </p>
+            <p class="muted">
+              O método apoia-se em dois relógios lunares que nunca devem ser confundidos: o <strong>ciclo sinódico</strong> (29,53059 dias entre duas Luas Novas verdadeiras, base do mês) e o <strong>ciclo sideral</strong> (27,32166 dias para o retorno da Lua diante das mesmas estrelas fixas).
+            </p>
+            <div class="btn-group" style="margin-top: var(--space-lg);">
+              <a href="#pagina-4" class="btn btn-primary">
+                <i data-lucide="compass" style="width:16px;height:16px;" aria-hidden="true"></i>
+                Converter Data de Nascimento
+              </a>
+              <a href="#pagina-2" class="btn">
+                <i data-lucide="moon" style="width:16px;height:16px;" aria-hidden="true"></i>
+                Explorar Kislev (10/11 → 08/12)
+              </a>
+            </div>
+          </div>
+
+          <!-- Live Dual-Cycle Astrolabe Diagram -->
+          <div class="panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: var(--space-sm);">
+              <span class="coord-label">Esfera Dual Gilead • Kislev 29D</span>
+              <span class="badge badge-mint" id="hero-cycle-badge">Dia 22 • Yom Rishon</span>
+            </div>
+            <div class="svg-well" style="min-height: 310px;">
+              <svg id="hero-astrolabe-svg" viewBox="0 0 360 320" role="img" aria-label="Diagrama comparativo entre o ciclo sinódico de 29,5 dias e o retorno sideral de 27,32 dias">
+                <defs>
+                  <linearGradient id="brassRingGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="var(--primary)"/>
+                    <stop offset="100%" stop-color="var(--tertiary)"/>
+                  </linearGradient>
+                </defs>
+                <!-- Outer fixed star ring (Sidereal 27.32d) -->
+                <circle cx="180" cy="160" r="130" fill="none" stroke="var(--outline)" stroke-width="1" stroke-dasharray="3 4"/>
+                <circle cx="180" cy="160" r="110" fill="none" stroke="var(--tertiary)" stroke-width="1.5" stroke-opacity="0.7"/>
+                <!-- Inner synodic lunation ring (29.53d / 29d Gilead) -->
+                <circle cx="180" cy="160" r="82" fill="none" stroke="var(--primary)" stroke-width="2"/>
+                <circle cx="180" cy="160" r="36" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+                <!-- Fixed star markers -->
+                <circle cx="180" cy="30" r="2.5" fill="var(--tertiary)"/>
+                <text x="180" y="19" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="9">0° SIDERAL • ESTRELAS FIXAS</text>
+                <circle cx="310" cy="160" r="2" fill="var(--on-surface-variant)"/>
+                <text x="322" y="163" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="8">90°</text>
+                <circle cx="180" cy="290" r="2" fill="var(--on-surface-variant)"/>
+                <text x="180" y="306" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="8">180°</text>
+                <circle cx="50" cy="160" r="2" fill="var(--on-surface-variant)"/>
+                <text x="38" y="163" text-anchor="end" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="8">270°</text>
+
+                <!-- Key phase marks on Synodic ring -->
+                <circle cx="180" cy="78" r="5" fill="var(--primary)"/>
+                <text x="180" y="68" text-anchor="middle" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="8.5">LUA NOVA (10/11 · DIA 1 · YOM RISHON)</text>
+
+                <circle cx="262" cy="160" r="4" fill="var(--on-surface)"/>
+                <text x="270" y="154" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="8">CRESC.</text>
+
+                <circle cx="180" cy="242" r="5" fill="var(--on-surface)"/>
+                <text x="180" y="258" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="8.5">LUA CHEIA (24/11 · DIA 15)</text>
+
+                <!-- Day 27.32 Sidereal completion mark -->
+                <circle cx="107" cy="123" r="4.5" fill="var(--tertiary)"/>
+                <line x1="180" y1="160" x2="107" y2="123" stroke="var(--tertiary)" stroke-width="1" stroke-dasharray="2 2"/>
+                <text x="86" y="114" text-anchor="end" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="8">27,32d RETORNO SIDERAL</text>
+
+                <!-- Day 29 Gilead closing mark (08/12) -->
+                <circle cx="163" cy="80" r="4" fill="var(--data-4)"/>
+                <text x="148" y="96" text-anchor="end" fill="var(--data-4)" font-family="JetBrains Mono, monospace" font-size="8">DIA 29 (08/12)</text>
+
+                <!-- Center readouts -->
+                <text x="180" y="156" text-anchor="middle" fill="var(--primary)" font-family="EB Garamond, serif" font-size="16" font-weight="500">Kislev</text>
+                <text x="180" y="172" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="9">29 DIAS · SEM 30</text>
+              </svg>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-top: var(--space-sm); font-family: var(--font-label); font-size: 0.75rem; color: var(--on-surface-variant);">
+              <span>Mês Sinódico: 29d 12h 44m</span>
+              <span>Mês Sideral: 27d 07h 43m</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Core Astronomical Parameters Strip -->
+        <div class="metrics-strip">
+          <div class="metric-tile">
+            <span class="coord-label">Mês Sinódico Médio</span>
+            <div class="val">29,53059 d</div>
+            <div class="note">≈ 29d 12h 44m (Talmud: 29d 12h 793 partes). Base do mês Gilead entre Luas Novas.</div>
+          </div>
+          <div class="metric-tile">
+            <span class="coord-label">Mês Sideral Médio</span>
+            <div class="val">27,32166 d</div>
+            <div class="note">Retorno da Lua à mesma longitude diante das estrelas fixas (~2,21 dias antes da Lua Nova).</div>
+          </div>
+          <div class="metric-tile">
+            <span class="coord-label">Ciclo Kislev Gilead</span>
+            <div class="val">10/11 → 08/12</div>
+            <div class="note">Exatos 29 dias sem dia 30, abrindo na Lua Nova (10/11) e concluindo na véspera da seguinte.</div>
+          </div>
+          <div class="metric-tile">
+            <span class="coord-label">Abertura &amp; Série Infinita</span>
+            <div class="val">Yom Rishon · 8</div>
+            <div class="note">Todo ciclo inicia em Yom Rishon; o 8 simboliza a passagem contínua além da semana de 7.</div>
+          </div>
+        </div>
+
+        <!-- Five Foundations of Curso Gilead -->
+        <div style="margin-top: var(--space-xl);">
+          <div class="coord-label" style="margin-bottom: var(--space-md);">Os Cinco Fundamentos do Método Gilead</div>
+          <div class="card-grid">
+            <article class="panel-low">
+              <span class="deck-brass">01 • Astronomia Lunar</span>
+              <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-xs);">Movimentos Sinódico e Sideral</h3>
+              <p class="muted" style="margin:0; font-size:0.9375rem;">Distinção rigorosa entre a fase em relação ao Sol (sinódico) e a posição diante das estrelas fixas (sideral).</p>
+            </article>
+            <article class="panel-low">
+              <span class="deck-brass">02 • Calendário Luni-Solar</span>
+              <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-xs);">Organização dos Ciclos</h3>
+              <p class="muted" style="margin:0; font-size:0.9375rem;">Mês delimitado pela conjunção Sol–Lua, supressão do dia 30 na contagem Gilead e distinção do pôr do sol hebraico.</p>
+            </article>
+            <article class="panel-low">
+              <span class="deck-brass">03 • Astrologia Sideral</span>
+              <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-xs);">Referência Estelar Explícita</h3>
+              <p class="muted" style="margin:0; font-size:0.9375rem;">Coordenadas corrigidas pela precessão dos equinócios com declaração aberta de época e ayanāṃśa.</p>
+            </article>
+            <article class="panel-low">
+              <span class="deck-brass">04 • Qabbalah</span>
+              <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-xs);">Sefirot e Macrocosmo</h3>
+              <p class="muted" style="margin:0; font-size:0.9375rem;">Correspondências entre os sete planetas clássicos, as dez Sefirot e a tradição textual judaica.</p>
+            </article>
+            <article class="panel-low">
+              <span class="deck-brass">05 • Gematria</span>
+              <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-xs);">Estrutura Numérica</h3>
+              <p class="muted" style="margin:0; font-size:0.9375rem;">Investigação dos valores numéricos das letras hebraicas e do simbolismo do 8 como continuidade infinita.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PÁGINA 2 — CALENDÁRIO LUNAR GILEAD (KISLEV: 10/11 A 08/12)
+         ================================================================ -->
+    <section id="pagina-2" class="page-chapter">
+      <div class="shell">
+        <div class="chapter-head">
+          <div class="chapter-head-top">
+            <span class="badge badge-brass">Página 02 • Calendário Lunar Gilead</span>
+            <span class="coord-label">Ciclo de 29,5 Dias • Eliminação do Dia 30 • Kislev 10/11 → 08/12</span>
+          </div>
+          <h2>Kislev em <em>29 Dias</em>: da Lua Nova à Próxima Lua Nova</h2>
+          <p class="chapter-lede">
+            Segundo a astronomia observacional e o Talmud (<em>Rosh Hashanah</em> 20a–25a), o mês sinódico médio perfaz 29 dias, 12 horas e 793 partes (29,53059 dias). Para manter cada mês ancorado na janela física de 29 dias inteiros sem introduzir um dia 30, o calendário Gilead de Kislev inicia no dia <strong>10/11</strong> (Lua Nova · Dia 1 · <em>Yom Rishon</em>) e conclui no dia <strong>08/12</strong> (Dia 29), cedendo a fração de 0,5 dia à transição para a Lua Nova seguinte.
+          </p>
+        </div>
+
+        <div class="split-grid">
+          <!-- Left: Interactive 29-Day Kislev Grid -->
+          <div class="panel">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+              <div>
+                <div class="coord-label">Matriz Mensal • Mês de Kislev (Sem Dia 30)</div>
+                <div style="font-size:0.875rem; color:var(--on-surface-variant);">Clique em qualquer dia (10/11 a 08/12) para inspecionar fase, oitava e idade lunar.</div>
+              </div>
+              <button type="button" class="btn btn-sm btn-sky" onclick="selectKislevDay(22)">Ir para Hoje (01/12 · Dia 22)</button>
+            </div>
+
+            <div class="kislev-grid" role="grid" aria-label="Calendário Lunar Gilead de Kislev de 10/11 a 08/12">
+              <div class="kislev-weekday is-yom-rishon">1 · Yom Rishon</div>
+              <div class="kislev-weekday">2 · Yom Sheni</div>
+              <div class="kislev-weekday">3 · Yom Shelishi</div>
+              <div class="kislev-weekday">4 · Yom Revi'i</div>
+              <div class="kislev-weekday">5 · Yom Chamishi</div>
+              <div class="kislev-weekday">6 · Yom Shishi</div>
+              <div class="kislev-weekday">7 · Shabbat</div>
+            </div>
+            <div id="kislev-calendar-cells" class="kislev-grid" style="margin-top:var(--space-xs);">
+              <!-- Populated by JS -->
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-md); margin-top:var(--space-md); padding-top:var(--space-sm); border-top:var(--hairline); font-family:var(--font-label); font-size:0.75rem; color:var(--on-surface-variant);">
+              <span><strong style="color:var(--primary);">Borda Superior Dourada:</strong> Yom Rishon (Dias 1, 8, 15, 22, 29)</span>
+              <span><strong style="color:var(--tertiary);">Contorno Azul-Celeste:</strong> Dia Atual (01/12/2026)</span>
+              <span><strong style="color:var(--on-surface);">Slot Tracejado:</strong> Dia 30 Eliminado (fração 0,5d → próximo ciclo)</span>
+            </div>
+          </div>
+
+          <!-- Right: Selected Day Observatory Inspector -->
+          <div class="panel-low" id="kislev-inspector">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+              <span class="coord-label" id="insp-coord">Inspetor do Dia Lunar</span>
+              <span class="badge badge-brass" id="insp-yom-badge">Yom Rishon</span>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:var(--space-lg); margin-bottom:var(--space-md);">
+              <svg id="insp-moon-svg" width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"></svg>
+              <div>
+                <div class="serif-stat" style="font-size:2.2rem;" id="insp-title">Dia 22 de Kislev</div>
+                <div class="mono-num" style="color:var(--tertiary); font-size:0.9375rem;" id="insp-greg">01/12/2026 (Terça civil)</div>
+                <div style="font-size:0.875rem; color:var(--on-surface-variant); margin-top:var(--space-xs);" id="insp-phase-name">Lua Minguante • Recolhimento</div>
+              </div>
+            </div>
+
+            <div class="observation-well kv-list">
+              <div class="kv-row">
+                <span class="kv-k">Designação Gilead</span>
+                <span class="kv-v brass" id="insp-gilead-day">Yom Rishon (4ª Oitava)</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-k">Idade no Ciclo Sinódico (29,5d)</span>
+                <span class="kv-v sky" id="insp-lunar-age">21,5 dias (~73%)</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-k">Iluminação Estimada</span>
+                <span class="kv-v" id="insp-illum">46% decrescente</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-k">Início do Dia Hebraico</span>
+                <span class="kv-v" id="insp-hebrew-sunset">Pôr do sol da véspera (~18h37 BRT)</span>
+              </div>
+            </div>
+
+            <div class="callout" style="margin-bottom:0;">
+              <div class="callout-title" id="insp-symbol-title">Simbolismo do Número 8 &amp; Oitava</div>
+              <p id="insp-symbol-text" style="margin:0; font-size:0.9375rem;">
+                No método Gilead, 7 encerra um ciclo semanal fechado e 8 abre a nova série contínua. Todos os meses iniciam convencionalmente em Yom Rishon.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Talmudic, Yom Rishon, Number 8 & Synodic vs Sidereal distinction -->
+        <div class="split-equal" style="margin-top: var(--space-xl);">
+          <div class="panel">
+            <span class="deck-brass">Convenção Própria Gilead vs. Tradição Rabínica</span>
+            <h3 style="margin-top:var(--space-xs); margin-bottom:var(--space-sm);">Yom Rishon e o Simbolismo Infinito do 8</h3>
+            <p style="font-size:0.95rem;">
+              No calendário judaico rabínico histórico, os meses de 29 ou 30 dias não começam necessariamente em <em>Yom Rishon</em> (domingo). No projeto Gilead, iniciar todos os meses em <strong>Yom Rishon</strong> é uma <strong>convenção calendárica própria</strong> explicitamente identificada como tal, marcando o reinício da contagem a partir da Lua Nova astronômica.
+            </p>
+            <p class="muted" style="font-size:0.9375rem; margin-bottom:0;">
+              O <strong>número 8</strong> expressa a continuidade para além do ciclo de sete (7 → fechamento simbólico; 8 → abertura de uma série infinita que se renova no dia seguinte). Trata-se de uma leitura filosófica e numerológica do método Gilead, distinta das regras haláchicas do calendário rabínico.
+            </p>
+          </div>
+
+          <div class="panel">
+            <span class="deck-brass">Atenção Astronômica Fundamental</span>
+            <h3 style="margin-top:var(--space-xs); margin-bottom:var(--space-sm);">Sinódico (29,53d) ≠ Sideral (27,32d)</h3>
+            <p style="font-size:0.95rem;">
+              O mês sinódico (29,53059 dias) mede o intervalo entre conjunções Sol–Lua e governa as <strong>quatro fases lunares</strong> (Lua Nova, Crescente, Cheia e Minguante). Já o mês sideral (27,32166 dias) mede o retorno da Lua à mesma longitude diante das <strong>estrelas fixas</strong>.
+            </p>
+            <!-- Inline comparative timeline SVG -->
+            <div class="observation-well" style="padding:var(--space-sm) var(--space-md);">
+              <svg viewBox="0 0 460 110" style="width:100%;height:auto;display:block;" role="img" aria-label="Comparação linear entre o mês sideral de 27,32 dias e o mês sinódico de 29,53 dias">
+                <text x="8" y="18" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="10">MÊS SIDERAL: 27,32d (ESTRELAS FIXAS)</text>
+                <rect x="8" y="26" width="380" height="10" rx="2" fill="var(--surface-container-high)"/>
+                <rect x="8" y="26" width="351" height="10" rx="2" fill="var(--tertiary)"/>
+                <text x="366" y="35" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="9.5">27,32d</text>
+
+                <text x="8" y="64" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="10">MÊS SINÓDICO: 29,53d → KISLEV 29 DIAS (10/11 A 08/12)</text>
+                <rect x="8" y="72" width="380" height="10" rx="2" fill="var(--primary)"/>
+                <line x1="374" y1="68" x2="374" y2="88" stroke="var(--data-4)" stroke-width="1.5"/>
+                <text x="388" y="81" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="9.5">29,5d (Sem dia 30)</text>
+                <text x="8" y="102" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="9">Diferença de +2,21 dias porque a Terra orbita o Sol enquanto a Lua orbita a Terra.</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PÁGINA 3 — ASTRONOMIA SIDERAL E TROPICAL
+         ================================================================ -->
+    <section id="pagina-3" class="page-chapter">
+      <div class="shell">
+        <div class="chapter-head">
+          <div class="chapter-head-top">
+            <span class="badge badge-brass">Página 03 • Astronomia Sideral e Tropical</span>
+            <span class="coord-label">Precessão dos Equinócios • Estrelas Fixas vs. Trópicos</span>
+          </div>
+          <h2>Zodíaco <em>Sideral</em> vs. Zodíaco <em>Tropical</em></h2>
+          <p class="chapter-lede">
+            Ambos os sistemas dividem a eclíptica em doze setores de 30 graus, mas ancoram o ponto zero em referenciais distintos. Compreender o afastamento progressivo entre eles — causado pela precessão do eixo terrestre — esclarece a vantagem específica do sistema sideral para a observação estelar.
+          </p>
+        </div>
+
+        <div class="split-grid">
+          <!-- Left: Interactive Precession & Dual Zodiac Simulator -->
+          <div class="panel">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+              <span class="coord-label">Simulador de Precessão e Ayanāṃśa</span>
+              <span class="badge" id="prec-ayan-badge">Ayanāṃśa: 24° 44′ (Fagan-Bradley)</span>
+            </div>
+
+            <div class="svg-well" style="min-height: 360px;">
+              <svg id="zodiac-precession-svg" viewBox="0 0 380 360" role="img" aria-label="Roda comparativa entre o zodíaco sideral fixo nas estrelas e o zodíaco tropical móvel pelos equinócios"></svg>
+            </div>
+
+            <div class="form-grid" style="margin-top:var(--space-md);">
+              <div class="field">
+                <label for="prec-year-range">Ano da Época (<span id="prec-year-display">2026</span> EC)</label>
+                <input class="field-range" type="range" id="prec-year-range" min="-300" max="2200" step="10" value="2026" oninput="syncPrecessionFromSlider(this.value)">
+              </div>
+              <div class="field">
+                <label for="prec-year-num">Ano Exato</label>
+                <input type="number" id="prec-year-num" min="-300" max="2200" value="2026" oninput="syncPrecessionFromNumber(this.value)">
+              </div>
+              <div class="field">
+                <label for="prec-ayan-select">Referencial Sideral</label>
+                <select id="prec-ayan-select" onchange="updatePrecessionDiagram()">
+                  <option value="fagan">Fagan-Bradley (Ocidental Sideral)</option>
+                  <option value="lahiri">Lahiri / Chitrapaksha (Spica 180°)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Structured Comparison + Advantage of Sidereal -->
+          <div style="display:flex; flex-direction:column; gap:var(--space-lg);">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Critério</th>
+                    <th>Calendário / Zodíaco Tropical</th>
+                    <th>Calendário / Zodíaco Sideral</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Ponto de Referência</strong></td>
+                    <td>Trópicos, equinócios e solstícios (0° Áries = equinócio de março).</td>
+                    <td><strong>Estrelas fixas</strong> da eclíptica (ex.: Spica, Aldebaran, Regulus).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Vínculo Físico</strong></td>
+                    <td>Ciclo sazonal terrestre e inclinação solar sobre o equador.</td>
+                    <td>Fundo estelar real observado da Terra ao longo da eclíptica.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Precessão (~50,29″/ano)</strong></td>
+                    <td>O ponto 0° desliza ~1° a cada 71,6 anos diante das constelações.</td>
+                    <td>Incorpora a precessão via <em>ayanāṃśa</em> explícito e época documentada.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Uso Principal</strong></td>
+                    <td>Estudo consistente das estações do ano e ciclos sazonais.</td>
+                    <td>Astronomia observacional, conjunções estelares reais e tradições antigas.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="panel">
+              <span class="deck-brass">Vantagem Metodológica do Sistema Sideral</span>
+              <h3 style="margin-top:var(--space-xs); margin-bottom:var(--space-sm);">Fidelidade ao Céu Estrelado Real</h3>
+              <p style="font-size:0.95rem;">
+                Devido à precessão dos equinócios, o ponto vernal tropical já se deslocou cerca de <strong>24° a 25°</strong> em relação ao fundo estelar desde a Antiguidade clássica. A vantagem do sistema sideral para o Curso Gilead é garantir que a longitude astrológica da Lua e dos planetas permaneça alinhada à sua <strong>localização real diante das estrelas fixas</strong>.
+              </p>
+              <div class="callout callout-sky" style="margin-bottom:0;">
+                <div class="callout-title">Rigor Científico e Transparência</div>
+                <p style="margin:0; font-size:0.9rem;">
+                  Não existe superioridade científica universal de um zodíaco sobre o outro: a escolha depende da finalidade. O tropical descreve com precisão o ciclo sazonal dos trópicos; o sideral descreve com precisão a posição estelar. A combinação entre <strong>posição sideral da Lua</strong> (onde ela está nas estrelas) e <strong>fase sinódica</strong> (onde ela está diante do Sol) forma o núcleo do método Gilead.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PÁGINA 4 — CONVERSOR ASTRONÔMICO GILEAD
+         ================================================================ -->
+    <section id="pagina-4" class="page-chapter">
+      <div class="shell">
+        <div class="chapter-head">
+          <div class="chapter-head-top">
+            <span class="badge badge-brass">Página 04 • Conversor Astronômico Gilead</span>
+            <span class="coord-label">Efemérides Verdadeiras Sol–Lua • Gregoriano → Lunar Sideral</span>
+          </div>
+          <h2>Conversor de Nascimento: <em>Gregoriano para Lunar Sideral</em></h2>
+          <p class="chapter-lede">
+            Informe data, hora, cidade e referencial sideral. O motor astronômico calcula UTC, Dia Juliano (JD), as duas Luas Novas verdadeiras que enquadram o nascimento, o dia do mês lunar Gilead (sem dia 30, com abertura em <em>Yom Rishon</em>), a longitude sideral diante das estrelas fixas e a distinção de pôr do sol para o dia hebraico.
+          </p>
+        </div>
+
+        <!-- Converter Input Panel -->
+        <div class="panel">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+            <span class="coord-label">Parâmetros de Entrada do Nascimento</span>
+            <div class="btn-group">
+              <button type="button" class="btn btn-sm" onclick="loadConverterPreset('demo1990')">Exemplo Demo (15/06/1990 SP)</button>
+              <button type="button" class="btn btn-sm" onclick="loadConverterPreset('kislevStart')">Início Kislev (10/11/2026)</button>
+              <button type="button" class="btn btn-sm btn-sky" onclick="loadConverterPreset('today2026')">Hoje (01/12/2026)</button>
+            </div>
+          </div>
+
+          <form id="converter-form" onsubmit="handleConverterSubmit(event)">
+            <div class="form-grid">
+              <div class="field">
+                <label for="conv-name">Identificação (Opcional)</label>
+                <input type="text" id="conv-name" value="Estudo Demonstrativo" placeholder="Ex.: Mapa de Estudo">
+              </div>
+              <div class="field">
+                <label for="conv-date">Data Gregoriana</label>
+                <input type="date" id="conv-date" value="1990-06-15" required>
+              </div>
+              <div class="field">
+                <label for="conv-time">Hora Local</label>
+                <input type="time" id="conv-time" value="12:00" required>
+              </div>
+              <div class="field">
+                <label for="conv-city">Cidade e País</label>
+                <select id="conv-city" onchange="applyCityDefaults()">
+                  <option value="-23.55,-46.63,-3,São Paulo, Brasil" selected>São Paulo, Brasil (UTC-3)</option>
+                  <option value="-22.91,-43.17,-3,Rio de Janeiro, Brasil">Rio de Janeiro, Brasil (UTC-3)</option>
+                  <option value="-15.79,-47.88,-3,Brasília, Brasil">Brasília, Brasil (UTC-3)</option>
+                  <option value="31.77,35.21,2,Jerusalém, Israel">Jerusalém, Israel (UTC+2)</option>
+                  <option value="38.72,-9.14,0,Lisboa, Portugal">Lisboa, Portugal (UTC+0)</option>
+                  <option value="40.71,-74.01,-5,Nova York, EUA">Nova York, EUA (UTC-5)</option>
+                  <option value="51.51,-0.13,0,Londres, Reino Unido">Londres, Reino Unido (UTC+0)</option>
+                  <option value="35.68,139.69,9,Tóquio, Japão">Tóquio, Japão (UTC+9)</option>
+                  <option value="custom">Coordenadas Personalizadas</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="conv-tz">Fuso Horário (UTC)</label>
+                <input type="number" id="conv-tz" step="0.5" min="-12" max="14" value="-3" required>
+              </div>
+              <div class="field">
+                <label for="conv-ayanamsa">Referencial Sideral</label>
+                <select id="conv-ayanamsa" onchange="runConversion()">
+                  <option value="fagan" selected>Fagan-Bradley (Padrão Gilead)</option>
+                  <option value="lahiri">Lahiri / Chitrapaksha</option>
+                  <option value="aldebaran">Aldebaran 15° Touro</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="custom-coords-row" class="form-grid" style="margin-top:var(--space-md); display:none;">
+              <div class="field">
+                <label for="conv-lat">Latitude (N+, S-)</label>
+                <input type="number" id="conv-lat" step="0.01" min="-89" max="89" value="-23.55">
+              </div>
+              <div class="field">
+                <label for="conv-lon">Longitude (L+, O-)</label>
+                <input type="number" id="conv-lon" step="0.01" min="-180" max="180" value="-46.63">
+              </div>
+              <div class="field">
+                <label for="conv-custom-city">Nome do Local</label>
+                <input type="text" id="conv-custom-city" value="Local Personalizado">
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md); margin-top:var(--space-lg);">
+              <div class="btn-group">
+                <button type="submit" class="btn btn-primary">
+                  <i data-lucide="sparkles" style="width:16px;height:16px;" aria-hidden="true"></i>
+                  Calcular Mapa Lunar Sideral
+                </button>
+                <button type="button" class="btn" onclick="saveCurrentProfile()">
+                  <i data-lucide="bookmark-plus" style="width:16px;height:16px;" aria-hidden="true"></i>
+                  Salvar no Histórico
+                </button>
+                <button type="button" class="btn btn-sky" onclick="exportCurrentReport()">
+                  <i data-lucide="file-down" style="width:16px;height:16px;" aria-hidden="true"></i>
+                  Exportar Relatório (.txt)
+                </button>
+              </div>
+              <div class="inline-status" id="converter-status" role="status" aria-live="polite"></div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Converter Output: 4 Separated Layers -->
+        <div class="result-grid" style="margin-top:var(--space-lg);" id="converter-results">
+          <!-- Layer A: Dados Astronômicos -->
+          <div class="panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+              <span class="coord-label">A • Dados Astronômicos</span>
+              <span class="badge">UTC &amp; JD</span>
+            </div>
+            <div class="kv-list" id="out-astronomy"></div>
+          </div>
+
+          <!-- Layer B: Ciclo Sinódico & Convenção Gilead -->
+          <div class="panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+              <span class="coord-label">B • Ciclo Lunar &amp; Gilead</span>
+              <span class="badge badge-brass" id="out-phase-badge">Fase</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:var(--space-md); margin-bottom:var(--space-sm);">
+              <svg id="out-moon-svg" width="56" height="56" viewBox="0 0 84 84" aria-hidden="true"></svg>
+              <div>
+                <div class="serif-stat" style="font-size:1.5rem;" id="out-gilead-headline">—</div>
+                <div class="mono-num" style="font-size:0.8125rem; color:var(--tertiary);" id="out-gilead-sub">—</div>
+              </div>
+            </div>
+            <div class="kv-list" id="out-synodic"></div>
+          </div>
+
+          <!-- Layer C: Posição Sideral & Estrelas Fixas -->
+          <div class="panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+              <span class="coord-label">C • Coordenadas Siderais</span>
+              <span class="badge badge-mint" id="out-sid-sign-badge">Signo Sideral</span>
+            </div>
+            <div class="kv-list" id="out-sidereal"></div>
+          </div>
+
+          <!-- Layer D: Dia Hebraico & Leitura Simbólica -->
+          <div class="panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+              <span class="coord-label">D • Dia Hebraico &amp; Sefirá</span>
+              <span class="badge">Camada Simbólica</span>
+            </div>
+            <div class="kv-list" id="out-symbolic"></div>
+          </div>
+        </div>
+
+        <!-- Methodological Transparency Notice -->
+        <details class="method-drawer">
+          <summary>Nota Técnica: Motor Astronômico, Ayanāṃśa e Separação de Camadas</summary>
+          <p style="font-size:0.9rem; color:var(--on-surface-variant); margin-bottom:var(--space-sm);">
+            As longitudes eclípticas geocêntricas do Sol e da Lua são computadas com termos periódicos de Jean Meeus (<em>Astronomical Algorithms</em>, caps. 25 e 47), e as Luas Novas anterior e seguinte são localizadas numericamente na conjunção verdadeira (&lambda;<sub>Lua</sub> &minus; &lambda;<sub>Sol</sub> = 0°), sem acumular meses médios. O referencial <strong>Fagan-Bradley</strong> é adotado como convenção sideral inicial (24°44′11″ em J2000.0 + precessão de 50,29″/ano), comparado com <strong>Lahiri</strong> (23°51′25″ em J2000.0) e <strong>Aldebaran 15° Touro</strong>.
+          </p>
+          <p style="font-size:0.9rem; color:var(--on-surface-variant); margin:0;">
+            A distinção do <strong>dia hebraico</strong> estima o horário local do pôr do sol pela declinação solar e ângulo horário da latitude informada, sem alterar o instante astronômico da Lua Nova. As correspondências qabbalísticas da camada D têm natureza interpretativa e filosófica, nunca científica.
+          </p>
+        </details>
+
+        <!-- Saved Charts History (Persisted via notebookAppApi) -->
+        <div class="panel-low" style="margin-top:var(--space-lg);">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+            <div>
+              <div class="coord-label">Histórico de Mapas Salvos (Sessão Persistida)</div>
+              <div style="font-size:0.875rem; color:var(--on-surface-variant);">Guarde nascimentos convertidos para comparação entre posições siderais e ciclos sinódicos.</div>
+            </div>
+            <button type="button" class="btn btn-sm" id="btn-clear-history" onclick="clearSavedHistory(this)">Limpar Histórico</button>
+          </div>
+          <div id="saved-profiles-list" class="kv-list">
+            <!-- Populated by JS (empty state or saved cards) -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PÁGINA 5 — ANÁLISE ASTROLÓGICA QABBALÍSTICA
+         ================================================================ -->
+    <section id="pagina-5" class="page-chapter">
+      <div class="shell">
+        <div class="chapter-head">
+          <div class="chapter-head-top">
+            <span class="badge badge-brass">Página 05 • Análise Astrológica Qabbalística</span>
+            <span class="coord-label">Árvore da Vida • Sete Planetas Clássicos • PaRDeS • Gematria</span>
+          </div>
+          <h2>O Mapa Celeste como <em>Estrutura Simbólica</em></h2>
+          <p class="chapter-lede">
+            Na tradição qabbalística do Curso Gilead, os astros não impõem fatalidade sobre o ser humano; eles oferecem um espelho entre macrocosmo e microcosmo. Selecione uma Sefirá na Árvore da Vida ou escolha a escola de correspondência planetária para investigar cada arquétipo.
+          </p>
+        </div>
+
+        <div class="split-grid">
+          <!-- Left: Interactive Tree of Life SVG -->
+          <div class="panel">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+              <span class="coord-label">Árvore das Dez Sefirot (Etz Chaim)</span>
+              <div class="field" style="min-width:210px;">
+                <label for="qab-tradition-select">Fonte / Escola de Correspondência</label>
+                <select id="qab-tradition-select" onchange="renderSefiraDetails()">
+                  <option value="hermetica">Síntese Qabbalística Clássica (Árvore)</option>
+                  <option value="yetzirah">Sefer Yetzirah (Recensão Gra / Ari — Sete Duplas)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="svg-well" style="min-height: 450px;">
+              <svg id="tree-of-life-svg" viewBox="0 0 360 470" role="img" aria-label="Diagrama interativo da Árvore da Vida com as dez Sefirot">
+                <!-- Paths between Sefirot -->
+                <g id="tree-paths">
+                  <line class="sefira-path" x1="180" y1="42" x2="275" y2="105"/>
+                  <line class="sefira-path" x1="180" y1="42" x2="85" y2="105"/>
+                  <line class="sefira-path" x1="180" y1="42" x2="180" y2="230"/>
+                  <line class="sefira-path" x1="275" y1="105" x2="85" y2="105"/>
+                  <line class="sefira-path" x1="275" y1="105" x2="275" y2="195"/>
+                  <line class="sefira-path" x1="275" y1="105" x2="180" y2="230"/>
+                  <line class="sefira-path" x1="85" y1="105" x2="85" y2="195"/>
+                  <line class="sefira-path" x1="85" y1="105" x2="180" y2="230"/>
+                  <line class="sefira-path" x1="275" y1="195" x2="85" y2="195"/>
+                  <line class="sefira-path" x1="275" y1="195" x2="180" y2="230"/>
+                  <line class="sefira-path" x1="275" y1="195" x2="275" y2="305"/>
+                  <line class="sefira-path" x1="85" y1="195" x2="180" y2="230"/>
+                  <line class="sefira-path" x1="85" y1="195" x2="85" y2="305"/>
+                  <line class="sefira-path" x1="180" y1="230" x2="275" y2="305"/>
+                  <line class="sefira-path" x1="180" y1="230" x2="85" y2="305"/>
+                  <line class="sefira-path" x1="180" y1="230" x2="180" y2="365"/>
+                  <line class="sefira-path" x1="275" y1="305" x2="85" y2="305"/>
+                  <line class="sefira-path" x1="275" y1="305" x2="180" y2="365"/>
+                  <line class="sefira-path" x1="85" y1="305" x2="180" y2="365"/>
+                  <line class="sefira-path" x1="275" y1="305" x2="180" y2="430"/>
+                  <line class="sefira-path" x1="85" y1="305" x2="180" y2="430"/>
+                  <line class="sefira-path" x1="180" y1="365" x2="180" y2="430"/>
+                </g>
+                <!-- Sefirot Nodes populated/bound by JS -->
+                <g id="tree-nodes"></g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right: Sefira Detail + 7 Classical Planets + Gematria -->
+          <div style="display:flex; flex-direction:column; gap:var(--space-lg);">
+            <div class="panel-low" id="sefira-detail-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+                <span class="coord-label" id="sef-num-label">Sefirá IX • Pilar Central</span>
+                <span class="badge badge-brass" id="sef-planet-badge">Lua</span>
+              </div>
+              <h3 style="font-size:1.85rem; margin-bottom:var(--space-xs);" id="sef-title">Yesod — Fundamento</h3>
+              <p id="sef-desc" style="font-size:0.95rem;"></p>
+              <div class="observation-well kv-list">
+                <div class="kv-row">
+                  <span class="kv-k">Planeta Associado</span>
+                  <span class="kv-v brass" id="sef-planet-val">Lua — Receptividade, ciclos e imaginação</span>
+                </div>
+                <div class="kv-row">
+                  <span class="kv-k">Fonte / Tradição</span>
+                  <span class="kv-v sky" id="sef-source-val">Árvore Qabbalística Clássica</span>
+                </div>
+                <div class="kv-row">
+                  <span class="kv-k">Leitura Gilead (Sinódica + Sideral)</span>
+                  <span class="kv-v" id="sef-gilead-val">Canal de transmissão do ciclo de 29,5d</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 7 Classical Planets Quick Selector -->
+            <div class="panel">
+              <div class="coord-label" style="margin-bottom:var(--space-sm);">Os Sete Planetas Clássicos</div>
+              <div class="btn-group" id="planets-selector">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Gematria Interactive Explorer -->
+            <div class="panel">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+                <span class="coord-label">Explorador de Gematria (Mispar Hechrachi)</span>
+                <span class="badge badge-brass" id="gem-total-badge">Valor: 116</span>
+              </div>
+              <div class="btn-group" style="margin-bottom:var(--space-sm);">
+                <button type="button" class="btn btn-sm" onclick="loadGematriaPreset('kislev')">Kislev (כסלו)</button>
+                <button type="button" class="btn btn-sm" onclick="loadGematriaPreset('levanah')">Levanah (לבנה)</button>
+                <button type="button" class="btn btn-sm" onclick="loadGematriaPreset('chodesh')">Chodesh (חדש)</button>
+                <button type="button" class="btn btn-sm" onclick="loadGematriaPreset('shemonah')">Oito (שמנה)</button>
+                <button type="button" class="btn btn-sm" onclick="loadGematriaPreset('chet')">Chet (חית)</button>
+              </div>
+              <div class="observation-well" style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-md); margin-bottom:var(--space-sm);">
+                <div>
+                  <div style="font-size:1.75rem; line-height:1.2; color:var(--primary);" dir="rtl" lang="he" id="gem-word-display">כסלו</div>
+                  <div style="font-size:0.8125rem; color:var(--on-surface-variant);" id="gem-meaning-display">Kislev (Mês da Lua Nova 10/11)</div>
+                </div>
+                <div style="text-align:right;">
+                  <div class="serif-stat" style="font-size:2rem;" id="gem-sum-display">116</div>
+                  <div class="mono-num" style="font-size:0.75rem; color:var(--tertiary);" id="gem-breakdown">כ(20) + ס(60) + ל(30) + ו(6)</div>
+                </div>
+              </div>
+              <div class="hebrew-keyboard" id="hebrew-keyboard" aria-label="Teclado de letras hebraicas para cálculo de Gematria"></div>
+              <div style="margin-top:var(--space-sm); display:flex; justify-content:flex-end; gap:var(--space-sm);">
+                <button type="button" class="btn btn-sm" onclick="clearGematriaWord()">Limpar Letras</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 Levels of Interpretation: PaRDeS + Ma'aseh -->
+        <div style="margin-top:var(--space-xl);">
+          <div class="coord-label" style="margin-bottom:var(--space-md);">Método de Interpretação Gilead (PaRDeS + Ma'aseh)</div>
+          <div class="pardes-list">
+            <article class="pardes-card">
+              <span class="deck-brass">1 • Peshat (Literal)</span>
+              <h3>Observação Astronômica</h3>
+              <p class="muted" style="margin:0; font-size:0.9rem;">Descrição objetiva das coordenadas sideral e tropical, idade lunar, conjunções verdadeiras e horário de pôr do sol.</p>
+            </article>
+            <article class="pardes-card">
+              <span class="deck-brass">2 • Remez (Alusivo)</span>
+              <h3>Símbolos e Arquétipos</h3>
+              <p class="muted" style="margin:0; font-size:0.9rem;">Associação entre fase lunar (Lua Nova, Crescente, Cheia, Minguante), signos siderais e qualidades planetárias.</p>
+            </article>
+            <article class="pardes-card">
+              <span class="deck-brass">3 • Derash (Investigativo)</span>
+              <h3>Hermenêutica e Tradição</h3>
+              <p class="muted" style="margin:0; font-size:0.9rem;">Leitura textual comparada em fontes históricas judaicas, numerologia do 8 e relações de Gematria.</p>
+            </article>
+            <article class="pardes-card">
+              <span class="deck-brass">4 • Sod (Místico)</span>
+              <h3>Estrutura Qabbalística</h3>
+              <p class="muted" style="margin:0; font-size:0.9rem;">Contemplação das dez Sefirot e do vínculo entre o tempo celeste e a interioridade humana.</p>
+            </article>
+            <article class="pardes-card">
+              <span class="deck-brass">5 • Ma'aseh (Ação)</span>
+              <h3>Reflexão Não-Determinista</h3>
+              <p class="muted" style="margin:0; font-size:0.9rem;">Aplicação ética e contemplativa na existência cotidiana — instrumento de autoconhecimento, nunca de fatalismo.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer: Sources & Methodological Boundary -->
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="split-equal">
+        <div>
+          <div class="coord-label" style="margin-bottom:var(--space-sm);">Bibliografia e Fontes de Fundamentação</div>
+          <p class="muted" style="font-size:0.875rem; margin-bottom:var(--space-xs);">
+            <strong>Tradição Judaica e Kabbalah:</strong> Talmud Bavli, <em>Rosh Hashanah</em> 20a–25a (observação e testemunho lunar; mês sinódico de 29d 12h 793 partes); Maimônides, <em>Mishneh Torah, Hilchot Kiddush HaChodesh</em>; <em>Sefer Yetzirah</em> (recensão Gra/Ari); Gershom Scholem, <em>Major Trends in Jewish Mysticism</em>; Moshe Idel, <em>Kabbalah: New Perspectives</em>.
+          </p>
+          <p class="muted" style="font-size:0.875rem; margin:0;">
+            <strong>Astronomia e Cálculo:</strong> Jean Meeus, <em>Astronomical Algorithms</em>; <em>Explanatory Supplement to the Astronomical Almanac</em>; modelos de referência Swiss Ephemeris e JPL Development Ephemeris (DE).
+          </p>
+        </div>
+        <div>
+          <div class="coord-label" style="margin-bottom:var(--space-sm);">Nota Metodológica e Limites</div>
+          <p class="muted" style="font-size:0.875rem; margin:0;">
+            Esta plataforma distingue explicitamente fatos astronômicos calculados, convenções calendáricas próprias do Curso Gilead (mês de Kislev de 10/11 a 08/12 sem dia 30, abertura mensal em <em>Yom Rishon</em> e simbolismo numérico do 8) e leituras simbólicas qabbalísticas. A vantagem do zodíaco sideral refere-se ao acompanhamento das estrelas fixas; o zodíaco tropical permanece adequado aos ciclos sazonais.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    /* =====================================================================
+       DATA & STATE
+       ===================================================================== */
+    const KISLEV_DAYS = [
+      { day: 1,  greg: `10/11`, weekday: `Yom Rishon`,   octave: 1, age: 0.0,  phase: `Lua Nova`,       illum: `0%`,  note: `Abertura do ciclo na Lua Nova verdadeira. Yom Rishon inaugura Kislev; o 1 reflete o início absoluto.` },
+      { day: 2,  greg: `11/11`, weekday: `Yom Sheni`,    octave: 1, age: 1.0,  phase: `Lua Crescente`,  illum: `2%`,  note: `Primeiro crescente visível após a conjunção Sol–Lua; consolidação inicial do mês.` },
+      { day: 3,  greg: `12/11`, weekday: `Yom Shelishi`, octave: 1, age: 2.0,  phase: `Lua Crescente`,  illum: `6%`,  note: `Expansão luminosa constante; a Lua afasta-se do Sol para leste diante das estrelas fixas.` },
+      { day: 4,  greg: `13/11`, weekday: `Yom Revi'i`,   octave: 1, age: 3.0,  phase: `Lua Crescente`,  illum: `12%`, note: `Desenvolvimento da primeira semana lunar em direção à quadratura crescente.` },
+      { day: 5,  greg: `14/11`, weekday: `Yom Chamishi`, octave: 1, age: 4.0,  phase: `Lua Crescente`,  illum: `20%`, note: `Crescimento progressivo do arco sinódico; observação noturna ao entardecer.` },
+      { day: 6,  greg: `15/11`, weekday: `Yom Shishi`,   octave: 1, age: 5.0,  phase: `Lua Crescente`,  illum: `29%`, note: `Preparação para o fechamento da primeira série de sete.` },
+      { day: 7,  greg: `16/11`, weekday: `Shabbat`,      octave: 1, age: 6.0,  phase: `Lua Crescente`,  illum: `39%`, note: `Encerramento simbólico do 1º ciclo de 7 (7 → completude da primeira oitava).` },
+      { day: 8,  greg: `17/11`, weekday: `Yom Rishon`,   octave: 2, age: 7.0,  phase: `Quarto Crescente`, illum: `50%`, note: `Portal do 8: renovação além do ciclo de 7, inaugurando a 2ª oitava em Yom Rishon e simbolizando a série infinita.` },
+      { day: 9,  greg: `18/11`, weekday: `Yom Sheni`,    octave: 2, age: 8.0,  phase: `Lua Crescente`,  illum: `61%`, note: `Passagem à fase gibosa crescente; intensificação da luminosidade.` },
+      { day: 10, greg: `19/11`, weekday: `Yom Shelishi`, octave: 2, age: 9.0,  phase: `Lua Crescente`,  illum: `71%`, note: `Ascensão rumo à oposição Sol–Lua.` },
+      { day: 11, greg: `20/11`, weekday: `Yom Revi'i`,   octave: 2, age: 10.0, phase: `Lua Crescente`,  illum: `80%`, note: `Aproximação da metade do ciclo sinódico.` },
+      { day: 12, greg: `21/11`, weekday: `Yom Chamishi`, octave: 2, age: 11.0, phase: `Lua Crescente`,  illum: `88%`, note: `Elevação de luz; transição próxima ao meridiano celeste noturno.` },
+      { day: 13, greg: `22/11`, weekday: `Yom Shishi`,   octave: 2, age: 12.0, phase: `Lua Crescente`,  illum: `94%`, note: `Véspera do fechamento da segunda oitava.` },
+      { day: 14, greg: `23/11`, weekday: `Shabbat`,      octave: 2, age: 13.0, phase: `Lua Crescente`,  illum: `98%`, note: `Encerramento da 2ª série de sete às portas da plenitude lunar.` },
+      { day: 15, greg: `24/11`, weekday: `Yom Rishon`,   octave: 3, age: 14.0, phase: `Lua Cheia`,      illum: `100%`, note: `3ª Oitava em Yom Rishon (8+7): plenitude da Lua Cheia, culminação e espelho integral da luz solar.` },
+      { day: 16, greg: `25/11`, weekday: `Yom Sheni`,    octave: 3, age: 15.0, phase: `Lua Minguante`,  illum: `98%`, note: `Início do retorno decrescente após a oposição Sol–Lua.` },
+      { day: 17, greg: `26/11`, weekday: `Yom Shelishi`, octave: 3, age: 16.0, phase: `Lua Minguante`,  illum: `93%`, note: `Redução gradual da face iluminada; recolhimento.` },
+      { day: 18, greg: `27/11`, weekday: `Yom Revi'i`,   octave: 3, age: 17.0, phase: `Lua Minguante`,  illum: `86%`, note: `Período giboso minguante; síntese das experiências do ciclo.` },
+      { day: 19, greg: `28/11`, weekday: `Yom Chamishi`, octave: 3, age: 18.0, phase: `Lua Minguante`,  illum: `78%`, note: `Continuidade da travessia minguante pela eclíptica sideral.` },
+      { day: 20, greg: `29/11`, weekday: `Yom Shishi`,   octave: 3, age: 19.0, phase: `Lua Minguante`,  illum: `68%`, note: `Aproximação da quadratura minguante.` },
+      { day: 21, greg: `30/11`, weekday: `Shabbat`,      octave: 3, age: 20.0, phase: `Lua Minguante`,  illum: `58%`, note: `Fim da 3ª semana; último dia civil de novembro antes de dezembro.` },
+      { day: 22, greg: `01/12`, weekday: `Yom Rishon`,   octave: 4, age: 21.0, phase: `Lua Minguante`,  illum: `47%`, note: `4ª Oitava em Yom Rishon (Data atual 01/12/2026): renovação e preparação na metade minguante.` },
+      { day: 23, greg: `02/12`, weekday: `Yom Sheni`,    octave: 4, age: 22.0, phase: `Lua Minguante`,  illum: `37%`, note: `Redução acentuada da iluminação; visibilidade na madrugada.` },
+      { day: 24, greg: `03/12`, weekday: `Yom Shelishi`, octave: 4, age: 23.0, phase: `Lua Minguante`,  illum: `28%`, note: `Recolhimento contemplativo da última semana lunar.` },
+      { day: 25, greg: `04/12`, weekday: `Yom Revi'i`,   octave: 4, age: 24.0, phase: `Lua Minguante`,  illum: `19%`, note: `Arco minguante fino; aproximação das estrelas de origem.` },
+      { day: 26, greg: `05/12`, weekday: `Yom Chamishi`, octave: 4, age: 25.0, phase: `Lua Minguante`,  illum: `12%`, note: `Véspera do retorno sideral completo.` },
+      { day: 27, greg: `06/12`, weekday: `Yom Shishi`,   octave: 4, age: 26.0, phase: `Lua Minguante`,  illum: `6%`,  note: `Marco Sideral (~27,32d de órbita estelar): a Lua retorna à posição inicial diante das estrelas fixas ~2,2 dias antes da Lua Nova.` },
+      { day: 28, greg: `07/12`, weekday: `Shabbat`,      octave: 4, age: 27.0, phase: `Lua Minguante`,  illum: `2%`,  note: `Encerramento da 4ª semana de sete; silêncio antes da conjunção.` },
+      { day: 29, greg: `08/12`, weekday: `Yom Rishon`,   octave: 5, age: 28.5, phase: `Véspera da Lua Nova`, illum: `0,5%`, note: `Dia 29 conclusivo de Kislev (sem dia 30!). Yom Rishon abre o limiar dos 29,5 dias para a próxima Lua Nova em 09/12.` }
+    ];
+
+    const SEFIROT_DATA = [
+      { id: `keter`,   num: `I`,   x: 180, y: 42,  name: `Keter`,    pt: `Coroa`,        pillar: `Central`,  planetHerm: `Primum Mobile / Coroa Celeste`, planetYetz: `Unidade Transcendente`, desc: `Origem luminosa além da dualidade, ponte entre o infinito (Ein Sof) e o ordenamento dos ciclos cósmicos.`, gilead: `Vontade primordial que sustenta a alternância perpétua das Luas Novas.` },
+      { id: `chokhmah`,num: `II`,  x: 275, y: 105, name: `Chokhmah`, pt: `Sabedoria`,    pillar: `Direito`,  planetHerm: `Esfera das Estrelas Fixas`,     planetYetz: `Sabedoria Estelar`,     desc: `Centelha intuitiva e arquitetônica ligada ao fundo estelar fixo (Mazalot) que orienta o zodíaco sideral.`, gilead: `Referencial estelar fixo do ciclo sideral de 27,32 dias.` },
+      { id: `binah`,   num: `III`, x: 85,  y: 105, name: `Binah`,    pt: `Entendimento`, pillar: `Esquerdo`, planetHerm: `Saturno (Shabtai)`,             planetYetz: `Saturno (estrutura do tempo)`, desc: `Forma, medida, fronteira e tempo; estrutura os períodos, os anos e a disciplina do calendário.`, gilead: `Delimitadora dos ciclos: separa os 29 dias sem dia 30 da fração contínua.` },
+      { id: `chesed`,  num: `IV`,  x: 275, y: 195, name: `Chesed`,   pt: `Misericórdia`, pillar: `Direito`,  planetHerm: `Júpiter (Tzedek)`,              planetYetz: `Júpiter (expansão)`,    desc: `Expansão, generosidade e abertura contínua, associada ao movimento crescente do ciclo.`, gilead: `Ressoa com a Lua Crescente e o transbordamento do 8 sobre o 7.` },
+      { id: `gevurah`, num: `V`,   x: 85,  y: 195, name: `Gevurah`,  pt: `Severidade`,   pillar: `Esquerdo`, planetHerm: `Marte (Ma'adim)`,               planetYetz: `Marte (força e corte)`, desc: `Discernimento, força focalizada e recolhimento necessário para definir limites claros.`, gilead: `Ressoa com a fase Minguante e o rigor da distinção entre dado físico e símbolo.` },
+      { id: `tiferet`, num: `VI`,  x: 180, y: 230, name: `Tiferet`,  pt: `Beleza`,       pillar: `Central`,  planetHerm: `Sol (Chamah)`,                  planetYetz: `Sol (centralidade)`,    desc: `Centro de harmonia e manifestação equilibrada entre misericórdia e rigor.`, gilead: `Ponto solar que define as conjunções e oposições do mês sinódico (Lua Cheia).` },
+      { id: `netzach`, num: `VII`, x: 275, y: 305, name: `Netzach`,  pt: `Vitória`,      pillar: `Direito`,  planetHerm: `Vênus (Nogah)`,                 planetYetz: `Vênus (atração)`,       desc: `Perseverança, beleza estética e impulso vital que sustenta a continuidade da vida.`, gilead: `Sustentação rítmica do ciclo através das séries sucessivas.` },
+      { id: `hod`,     num: `VIII`,x: 85,  y: 305, name: `Hod`,      pt: `Esplendor`,    pillar: `Esquerdo`, planetHerm: `Mercúrio (Kokhav)`,             planetYetz: `Mercúrio (linguagem)`,  desc: `Inteligência analítica, linguagem, cálculo astronômico e investigação da Gematria.`, gilead: `Cálculo das efemérides, conversões UTC/JD e leitura estruturada PaRDeS.` },
+      { id: `yesod`,   num: `IX`,  x: 180, y: 365, name: `Yesod`,    pt: `Fundamento`,   pillar: `Central`,  planetHerm: `Lua (Levanah)`,                 planetYetz: `Lua (receptividade)`,   desc: `Canal de síntese, receptividade, imaginação e transmissão cíclica entre o céu e a experiência terrena.`, gilead: `Núcleo lunar do método Gilead: reúne posição sideral e fase sinódica.` },
+      { id: `malkhut`, num: `X`,   x: 180, y: 430, name: `Malkhut`,  pt: `Reino`,        pillar: `Central`,  planetHerm: `Terra / Esfera Sublunar`,       planetYetz: `Manifestação (Ma'aseh)`,desc: `Realização concreta no mundo vivido, onde o tempo astronômico encontra a existência humana.`, gilead: `Camada Ma'aseh: tradução ética e reflexiva do mapa sem determinismo.` }
+    ];
+
+    const PLANETS_DATA = [
+      { id: `saturno`,  name: `Saturno`,  sefira: `binah`,   meaning: `Estrutura, limite e tempo` },
+      { id: `jupiter`,  name: `Júpiter`,  sefira: `chesed`,  meaning: `Expansão, generosidade e sabedoria` },
+      { id: `marte`,    name: `Marte`,    sefira: `gevurah`, meaning: `Força, ação e conflito` },
+      { id: `sol`,      name: `Sol`,      sefira: `tiferet`, meaning: `Luz, centralidade e manifestação` },
+      { id: `venus`,    name: `Vênus`,    sefira: `netzach`, meaning: `Beleza, harmonia e atração` },
+      { id: `mercurio`, name: `Mercúrio`, sefira: `hod`,     meaning: `Linguagem, inteligência e comunicação` },
+      { id: `lua`,      name: `Lua`,      sefira: `yesod`,   meaning: `Receptividade, ciclos e imaginação` }
+    ];
+
+    const HEBREW_LETTERS = [
+      { ch: `א`, val: 1 },   { ch: `ב`, val: 2 },   { ch: `ג`, val: 3 },   { ch: `ד`, val: 4 },
+      { ch: `ה`, val: 5 },   { ch: `ו`, val: 6 },   { ch: `ז`, val: 7 },   { ch: `ח`, val: 8 },
+      { ch: `ט`, val: 9 },   { ch: `י`, val: 10 },  { ch: `כ`, val: 20 },  { ch: `ל`, val: 30 },
+      { ch: `מ`, val: 40 },  { ch: `נ`, val: 50 },  { ch: `ס`, val: 60 },  { ch: `ע`, val: 70 },
+      { ch: `פ`, val: 80 },  { ch: `צ`, val: 90 },  { ch: `ק`, val: 100 }, { ch: `ר`, val: 200 },
+      { ch: `ש`, val: 300 }, { ch: `ת`, val: 400 }
+    ];
+
+    const ZODIAC_SIGNS = [
+      `Áries`, `Touro`, `Gêmeos`, `Câncer`, `Leão`, `Virgem`,
+      `Libra`, `Escorpião`, `Sagitário`, `Capricórnio`, `Aquário`, `Peixes`
+    ];
+
+    const FIXED_STARS = [
+      { name: `Aldebaran (α Tauri)`,     tropJ2000: 69.79 },
+      { name: `Regulus (α Leonis)`,      tropJ2000: 149.83 },
+      { name: `Spica (α Virginis)`,      tropJ2000: 203.84 },
+      { name: `Antares (α Scorpii)`,     tropJ2000: 249.76 }
+    ];
+
+    let appState = {
+      selectedKislevDay: 22,
+      selectedSefira: `yesod`,
+      gematriaWord: `כסלו`,
+      gematriaMeaning: `Kislev (Mês da Lua Nova 10/11)`,
+      savedProfiles: []
+    };
+
+    let lastConversionResult = null;
+
+    /* =====================================================================
+       ASTRONOMICAL ENGINE (JEAN MEEUS TRUNCATED ELP / SOLAR LONGITUDE)
+       ===================================================================== */
+    function deg2rad(d) { return d * Math.PI / 180; }
+    function rad2deg(r) { return r * 180 / Math.PI; }
+    function norm360(d) {
+      let x = d % 360;
+      return x < 0 ? x + 360 : x;
+    }
+
+    function toJulianDay(utcDate) {
+      const y = utcDate.getUTCFullYear();
+      let m = utcDate.getUTCMonth() + 1;
+      const d = utcDate.getUTCDate()
+        + (utcDate.getUTCHours() + utcDate.getUTCMinutes() / 60 + utcDate.getUTCSeconds() / 3600) / 24;
+      let year = y;
+      if (m <= 2) { year -= 1; m += 12; }
+      const A = Math.floor(year / 100);
+      const B = 2 - A + Math.floor(A / 4);
+      return Math.floor(365.25 * (year + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524.5;
+    }
+
+    function jdToUtcString(jd) {
+      const z = Math.floor(jd + 0.5);
+      const f = (jd + 0.5) - z;
+      let A = z;
+      if (z >= 2299161) {
+        const alpha = Math.floor((z - 1867216.25) / 36524.25);
+        A = z + 1 + alpha - Math.floor(alpha / 4);
+      }
+      const B = A + 1524;
+      const C = Math.floor((B - 122.1) / 365.25);
+      const D = Math.floor(365.25 * C);
+      const E = Math.floor((B - D) / 30.6001);
+      const dayFrac = B - D - Math.floor(30.6001 * E) + f;
+      const day = Math.floor(dayFrac);
+      const hrsFrac = (dayFrac - day) * 24;
+      const hr = Math.floor(hrsFrac);
+      const min = Math.round((hrsFrac - hr) * 60);
+      let adjHr = hr, adjMin = min, adjDay = day;
+      if (adjMin === 60) { adjMin = 0; adjHr += 1; }
+      if (adjHr === 24) { adjHr = 0; adjDay += 1; }
+      const month = E < 14 ? E - 1 : E - 13;
+      const year = month > 2 ? C - 4716 : C - 4715;
+      const pad = n => String(n).padStart(2, `0`);
+      return `${pad(adjDay)}/${pad(month)}/${year} ${pad(adjHr)}:${pad(adjMin)} UTC`;
+    }
+
+    function solarLongitude(jd) {
+      const T = (jd - 2451545.0) / 36525.0;
+      const L0 = norm360(280.46646 + 36000.76983 * T + 0.0003032 * T * T);
+      const M = norm360(357.52911 + 35999.05029 * T - 0.0001537 * T * T);
+      const Mr = deg2rad(M);
+      const C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(Mr)
+        + (0.019993 - 0.000101 * T) * Math.sin(2 * Mr)
+        + 0.000289 * Math.sin(3 * Mr);
+      const trueLong = L0 + C;
+      const omega = deg2rad(125.04 - 1934.136 * T);
+      return norm360(trueLong - 0.00569 - 0.00478 * Math.sin(omega));
+    }
+
+    function lunarLongitude(jd) {
+      const T = (jd - 2451545.0) / 36525.0;
+      const Lp = norm360(218.3164477 + 481267.88123421 * T - 0.0015786 * T * T + T * T * T / 538841 - T * T * T * T / 65194000);
+      const D  = norm360(297.8501921 + 445267.1114034 * T - 0.0018819 * T * T + T * T * T / 545868 - T * T * T * T / 113065000);
+      const M  = norm360(357.5291092 + 35999.0502909 * T - 0.0001536 * T * T + T * T * T / 24490000);
+      const Mp = norm360(134.9633964 + 477198.8675055 * T + 0.0087414 * T * T + T * T * T / 69699 - T * T * T * T / 14712000);
+      const F  = norm360(93.2720950 + 483202.0175233 * T - 0.0036539 * T * T - T * T * T / 3526000 + T * T * T * T / 863310000);
+
+      const E = 1 - 0.002516 * T - 0.0000074 * T * T;
+      const terms = [
+        [0,  0,  1,  0,  6288774],
+        [2,  0, -1,  0,  1274027],
+        [2,  0,  0,  0,   658314],
+        [0,  0,  2,  0,   213618],
+        [0,  1,  0,  0,  -185116],
+        [0,  0,  0,  2,  -114332],
+        [2,  0, -2,  0,    58793],
+        [2, -1, -1,  0,    57066],
+        [2,  0,  1,  0,    53322],
+        [2, -1,  0,  0,    45758],
+        [0,  1, -1,  0,   -40923],
+        [1,  0,  0,  0,   -34720],
+        [0,  1,  1,  0,   -30383],
+        [2,  0,  0, -2,    15327],
+        [0,  0,  1,  2,   -12528],
+        [0,  0,  1, -2,    10980],
+        [4,  0, -1,  0,    10675],
+        [0,  0,  3,  0,    10034],
+        [4,  0, -2,  0,     8548],
+        [2,  1, -1,  0,    -7888],
+        [2,  1,  0,  0,    -6766],
+        [1,  0, -1,  0,    -5163],
+        [1,  1,  0,  0,     4987],
+        [2, -1,  1,  0,     4036]
+      ];
+      let sumL = 0;
+      for (let i = 0; i < terms.length; i++) {
+        const [d, m, mp, f, coeff] = terms[i];
+        const arg = deg2rad(d * D + m * M + mp * Mp + f * F);
+        let mult = 1;
+        if (Math.abs(m) === 1) mult = E;
+        else if (Math.abs(m) === 2) mult = E * E;
+        sumL += coeff * mult * Math.sin(arg);
+      }
+      const A1 = deg2rad(119.75 + 131.849 * T);
+      const A2 = deg2rad(53.09 + 479264.290 * T);
+      sumL += 3958 * Math.sin(A1) + 1962 * Math.sin(deg2rad(Lp - F)) + 318 * Math.sin(A2);
+      return norm360(Lp + sumL / 1000000.0);
+    }
+
+    function signedElongation(jd) {
+      let diff = norm360(lunarLongitude(jd) - solarLongitude(jd));
+      if (diff > 180) diff -= 360;
+      return diff;
+    }
+
+    function refineNewMoon(approxJd) {
+      let jd = approxJd;
+      for (let iter = 0; iter < 12; iter++) {
+        const e = signedElongation(jd);
+        if (Math.abs(e) < 0.0001) break;
+        const rate = 12.1907; // deg/day mean synodic motion
+        jd -= e / rate;
+      }
+      return jd;
+    }
+
+    function findBracketingNewMoons(jd) {
+      const elong = norm360(lunarLongitude(jd) - solarLongitude(jd));
+      const syn = 29.530588853;
+      const approxPrev = jd - (elong / 360) * syn;
+      let prevNM = refineNewMoon(approxPrev);
+      if (prevNM > jd) prevNM = refineNewMoon(approxPrev - syn);
+      let nextNM = refineNewMoon(prevNM + syn);
+      if (nextNM <= jd) {
+        prevNM = nextNM;
+        nextNM = refineNewMoon(prevNM + syn);
+      }
+      return { prevNM, nextNM };
+    }
+
+    function computeAyanamsa(jd, mode) {
+      const yearsFromJ2000 = (jd - 2451545.0) / 365.25;
+      const precessionDeg = yearsFromJ2000 * (50.290966 / 3600.0);
+      if (mode === `lahiri`) {
+        return { deg: 23.8570 + precessionDeg, label: `Lahiri / Chitrapaksha (Spica 180°)` };
+      }
+      if (mode === `aldebaran`) {
+        return { deg: 24.7900 + precessionDeg, label: `Aldebaran 15° Touro (Época J2000 + Precessão)` };
+      }
+      return { deg: 24.7364 + precessionDeg, label: `Fagan-Bradley (24°44′11″ J2000 + Precessão)` };
+    }
+
+    function formatDegSign(lon) {
+      const d = norm360(lon);
+      const signIdx = Math.floor(d / 30);
+      const inSign = d % 30;
+      const deg = Math.floor(inSign);
+      const min = Math.floor((inSign - deg) * 60);
+      return `${String(deg).padStart(2, `0`)}°${String(min).padStart(2, `0`)}′ ${ZODIAC_SIGNS[signIdx]}`;
+    }
+
+    function formatDegMin(val) {
+      const abs = Math.abs(val);
+      const deg = Math.floor(abs);
+      const min = Math.round((abs - deg) * 60);
+      return `${deg}°${String(min).padStart(2, `0`)}′`;
+    }
+
+    function estimateSunsetLocalHours(jd, lat, lon, tzOffset) {
+      const T = (jd - 2451545.0) / 36525.0;
+      const L = solarLongitude(jd);
+      const eps = deg2rad(23.4393 - 0.0130 * T);
+      const sinDec = Math.sin(eps) * Math.sin(deg2rad(L));
+      const dec = Math.asin(sinDec);
+      const latR = deg2rad(lat);
+      const cosH = (Math.cos(deg2rad(90.833)) / (Math.cos(latR) * Math.cos(dec))) - Math.tan(latR) * Math.tan(dec);
+      if (cosH > 1) return null; // polar night
+      if (cosH < -1) return null; // midnight sun
+      const Hdeg = rad2deg(Math.acos(cosH));
+      const M = deg2rad(norm360(357.5291 + 35999.0503 * T));
+      const eqTimeMin = 4 * rad2deg(
+        0.0430 * Math.sin(2 * deg2rad(L)) - 0.0334 * Math.sin(M)
+      );
+      const solarNoonUtcMin = 720 - 4 * lon - eqTimeMin;
+      const sunsetUtcHours = (solarNoonUtcMin + 4 * Hdeg) / 60;
+      let sunsetLocal = sunsetUtcHours + tzOffset;
+      if (sunsetLocal < 0) sunsetLocal += 24;
+      if (sunsetLocal >= 24) sunsetLocal -= 24;
+      return sunsetLocal;
+    }
+
+    function formatHoursHHMM(h) {
+      if (h === null || isNaN(h)) return `Indeterminado (alta latitude)`;
+      const hr = Math.floor(h);
+      const mn = Math.round((h - hr) * 60);
+      const fh = mn === 60 ? (hr + 1) % 24 : hr;
+      const fm = mn === 60 ? 0 : mn;
+      return `${String(fh).padStart(2, `0`)}:${String(fm).padStart(2, `0`)}`;
+    }
+
+    /* =====================================================================
+       SVG MOON PHASE RENDERER (USING CSS TOKENS ONLY)
+       ===================================================================== */
+    function renderMoonSvg(svgEl, ageDays, synLength = 29.53) {
+      if (!svgEl) return;
+      const phaseFrac = ((ageDays % synLength) + synLength) % synLength / synLength;
+      const r = 34;
+      const cx = 42, cy = 42;
+      const waxing = phaseFrac <= 0.5;
+      const theta = phaseFrac * 2 * Math.PI;
+      const rx = Math.abs(Math.cos(theta)) * r;
+
+      let litPath = ``;
+      if (phaseFrac < 0.015 || phaseFrac > 0.985) {
+        litPath = ``; // Lua Nova
+      } else if (Math.abs(phaseFrac - 0.5) < 0.015) {
+        litPath = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--primary)"/>`;
+      } else {
+        const sweepOuter = waxing ? 1 : 0;
+        const sweepInner = phaseFrac < 0.25 ? 0 : phaseFrac < 0.5 ? 1 : phaseFrac < 0.75 ? 0 : 1;
+        litPath = `<path d="M ${cx} ${cy - r} A ${r} ${r} 0 0 ${sweepOuter} ${cx} ${cy + r} A ${rx.toFixed(2)} ${r} 0 0 ${sweepInner} ${cx} ${cy - r} Z" fill="var(--primary)"/>`;
+      }
+
+      svgEl.innerHTML = `
+        <circle cx="${cx}" cy="${cy}" r="${r + 4}" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.2"/>
+        ${litPath}
+      `;
+    }
+
+    /* =====================================================================
+       PAGE 2: KISLEV 29-DAY LUNAR MATRIX
+       ===================================================================== */
+    function renderKislevCalendar() {
+      const container = document.getElementById(`kislev-calendar-cells`);
+      if (!container) return;
+      let html = ``;
+      for (let i = 0; i < KISLEV_DAYS.length; i++) {
+        const d = KISLEV_DAYS[i];
+        const isYomRishon = d.weekday === `Yom Rishon`;
+        const isToday = d.day === 22;
+        const isSelected = d.day === appState.selectedKislevDay;
+        const cls = [
+          `lunar-day-btn`,
+          isYomRishon ? `is-yom-rishon` : ``,
+          isToday ? `is-today` : ``,
+          isSelected ? `is-selected` : ``
+        ].filter(Boolean).join(` `);
+        const tagText = d.day === 1 ? `Lua Nova • 1`
+          : d.day === 8 ? `Portal 8 • Cresc.`
+          : d.day === 15 ? `Lua Cheia`
+          : d.day === 22 ? `Hoje • Minguante`
+          : d.day === 27 ? `Retorno Sideral`
+          : d.day === 29 ? `Fim Kislev (Sem 30)`
+          : d.weekday;
+
+        html += `
+          <button type="button" class="${cls}" onclick="selectKislevDay(${d.day})" aria-pressed="${isSelected}">
+            <div class="lunar-day-top">
+              <span class="lunar-day-num">${d.day}</span>
+              <span class="lunar-greg">${d.greg}</span>
+            </div>
+            <div class="lunar-tag">${tagText}</div>
+          </button>
+        `;
+      }
+      // Slot showing elimination of Day 30
+      html += `
+        <div class="no-day-30-slot" aria-label="Dia 30 eliminado segundo o ciclo de 29,5 dias">
+          <span style="color:var(--data-4); font-weight:600;">SEM DIA 30</span>
+          <span>0,5d (12h44m) → Nova Lua 09/12</span>
+        </div>
+      `;
+      container.innerHTML = html;
+      updateKislevInspector();
+    }
+
+    function updateKislevInspector() {
+      const d = KISLEV_DAYS.find(x => x.day === appState.selectedKislevDay) || KISLEV_DAYS[21];
+      const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+
+      setTxt(`insp-coord`, `Dia ${d.day} de 29 • Kislev Gilead`);
+      setTxt(`insp-yom-badge`, d.weekday);
+      setTxt(`insp-title`, `Dia ${d.day} de Kislev`);
+      setTxt(`insp-greg`, `${d.greg}/2026 • Calendário Civil`);
+      setTxt(`insp-phase-name`, `${d.phase}`);
+      setTxt(`insp-gilead-day`, `${d.weekday} (${d.octave}ª Oitava)`);
+      setTxt(`insp-lunar-age`, `${d.age.toFixed(1).replace(`.`, `,`)} dias de 29,5d`);
+      setTxt(`insp-illum`, `${d.illum} iluminada`);
+      setTxt(`insp-hebrew-sunset`, `Início ao pôr do sol da véspera`);
+      setTxt(`insp-symbol-title`, d.weekday === `Yom Rishon` ? `Yom Rishon • Portal do Número 8` : `Posição no Ciclo de 29 Dias`);
+      setTxt(`insp-symbol-text`, d.note);
+
+      renderMoonSvg(document.getElementById(`insp-moon-svg`), d.age, 29.5);
+    }
+
+    function selectKislevDay(dayNum) {
+      appState.selectedKislevDay = dayNum;
+      renderKislevCalendar();
+      persistState();
+    }
+
+    /* =====================================================================
+       PAGE 3: PRECESSION & DUAL ZODIAC INTERACTIVE DIAGRAM
+       ===================================================================== */
+    function syncPrecessionFromSlider(val) {
+      const numEl = document.getElementById(`prec-year-num`);
+      if (numEl) numEl.value = val;
+      updatePrecessionDiagram();
+    }
+
+    function syncPrecessionFromNumber(val) {
+      const clamped = Math.max(-300, Math.min(2200, Number(val) || 2026));
+      const sliderEl = document.getElementById(`prec-year-range`);
+      if (sliderEl) sliderEl.value = clamped;
+      updatePrecessionDiagram();
+    }
+
+    function updatePrecessionDiagram() {
+      const numEl = document.getElementById(`prec-year-num`);
+      const modeEl = document.getElementById(`prec-ayan-select`);
+      const yrDisplay = document.getElementById(`prec-year-display`);
+      const badgeEl = document.getElementById(`prec-ayan-badge`);
+      const svg = document.getElementById(`zodiac-precession-svg`);
+      if (!numEl || !modeEl || !svg) return;
+
+      const year = Math.max(-300, Math.min(2200, Number(numEl.value) || 2026));
+      if (yrDisplay) yrDisplay.textContent = year < 0 ? `${Math.abs(year)} AEC` : `${year}`;
+
+      const mode = modeEl.value;
+      const approxJd = 2451545.0 + (year - 2000) * 365.25;
+      const ayan = computeAyanamsa(approxJd, mode);
+      const ayanDeg = ayan.deg;
+
+      if (badgeEl) {
+        const signPrefix = ayanDeg < 0 ? `-` : ``;
+        badgeEl.textContent = `Ayanāṃśa: ${signPrefix}${formatDegMin(ayanDeg)} (${mode === `lahiri` ? `Lahiri` : `Fagan-Bradley`})`;
+      }
+
+      const cx = 190, cy = 180;
+      const rSid = 132, rTrop = 94;
+      let svgHtml = `
+        <circle cx="${cx}" cy="${cy}" r="${rSid + 16}" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>
+        <circle cx="${cx}" cy="${cy}" r="${rSid}" fill="none" stroke="var(--tertiary)" stroke-width="2"/>
+        <circle cx="${cx}" cy="${cy}" r="${rTrop}" fill="none" stroke="var(--primary)" stroke-width="2" stroke-dasharray="4 3"/>
+        <circle cx="${cx}" cy="${cy}" r="36" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+      `;
+
+      // Sidereal fixed ring markers (12 divisions, fixed to stars)
+      const shortSigns = [`Ári`, `Tou`, `Gêm`, `Cân`, `Leã`, `Vir`, `Lib`, `Esc`, `Sag`, `Cap`, `Aqu`, `Pei`];
+      for (let i = 0; i < 12; i++) {
+        const ang = deg2rad(i * 30 - 90);
+        const x1 = cx + rSid * Math.cos(ang);
+        const y1 = cy + rSid * Math.sin(ang);
+        const x2 = cx + (rSid + 16) * Math.cos(ang);
+        const y2 = cy + (rSid + 16) * Math.sin(ang);
+        const tx = cx + (rSid + 26) * Math.cos(ang + deg2rad(15));
+        const ty = cy + (rSid + 26) * Math.sin(ang + deg2rad(15));
+        svgHtml += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--tertiary)" stroke-width="1"/>`;
+        svgHtml += `<text x="${tx.toFixed(1)}" y="${(ty + 3).toFixed(1)}" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="8.5">${shortSigns[i]}</text>`;
+      }
+
+      // Fixed star Spica (179° Sidereal) & Aldebaran (45° Sidereal)
+      const aldAng = deg2rad(45 - 90);
+      const spiAng = deg2rad(180 - 90);
+      svgHtml += `<circle cx="${(cx + rSid * Math.cos(aldAng)).toFixed(1)}" cy="${(cy + rSid * Math.sin(aldAng)).toFixed(1)}" r="3.5" fill="var(--data-3)"/>`;
+      svgHtml += `<circle cx="${(cx + rSid * Math.cos(spiAng)).toFixed(1)}" cy="${(cy + rSid * Math.sin(spiAng)).toFixed(1)}" r="3.5" fill="var(--data-3)"/>`;
+
+      // Tropical 0° Aries marker rotated backward by ayanDeg relative to Sidereal 0°
+      const tropZeroAngle = deg2rad(-ayanDeg - 90);
+      const tx0 = cx + rTrop * Math.cos(tropZeroAngle);
+      const ty0 = cy + rTrop * Math.sin(tropZeroAngle);
+      const sx0 = cx + rSid * Math.cos(deg2rad(-90));
+      const sy0 = cy + rSid * Math.sin(deg2rad(-90));
+
+      svgHtml += `<line x1="${cx}" y1="${cy}" x2="${sx0.toFixed(1)}" y2="${sy0.toFixed(1)}" stroke="var(--tertiary)" stroke-width="1.5"/>`;
+      svgHtml += `<line x1="${cx}" y1="${cy}" x2="${tx0.toFixed(1)}" y2="${ty0.toFixed(1)}" stroke="var(--primary)" stroke-width="2"/>`;
+      svgHtml += `<circle cx="${sx0.toFixed(1)}" cy="${sy0.toFixed(1)}" r="4.5" fill="var(--tertiary)"/>`;
+      svgHtml += `<circle cx="${tx0.toFixed(1)}" cy="${ty0.toFixed(1)}" r="4.5" fill="var(--primary)"/>`;
+
+      // Label tropical vernal point
+      const lblX = cx + (rTrop - 24) * Math.cos(tropZeroAngle);
+      const lblY = cy + (rTrop - 24) * Math.sin(tropZeroAngle);
+      svgHtml += `<text x="${lblX.toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="middle" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="8">0° TROP</text>`;
+
+      // Center stats
+      svgHtml += `<text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="var(--on-surface)" font-family="EB Garamond, serif" font-size="14">${year < 0 ? Math.abs(year) + ` AEC` : year}</text>`;
+      svgHtml += `<text x="${cx}" y="${cy + 12}" text-anchor="middle" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="9">Δ ${formatDegMin(ayanDeg)}</text>`;
+
+      // Legend bottom
+      svgHtml += `<text x="16" y="346" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="8.5">ANEL EXTERNO: ZODÍACO SIDERAL (ESTRELAS FIXAS)</text>`;
+      svgHtml += `<text x="16" y="357" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="8.5">ANEL INTERNO: PONTO 0° TROPICAL (EQUINÓCIO DE MARÇO)</text>`;
+
+      svg.innerHTML = svgHtml;
+    }
+
+    /* =====================================================================
+       PAGE 4: GREGORIAN TO LUNAR SIDEREAL CONVERTER
+       ===================================================================== */
+    function applyCityDefaults() {
+      const sel = document.getElementById(`conv-city`);
+      const tzEl = document.getElementById(`conv-tz`);
+      const customRow = document.getElementById(`custom-coords-row`);
+      if (!sel || !tzEl || !customRow) return;
+
+      if (sel.value === `custom`) {
+        customRow.style.display = `grid`;
+      } else {
+        customRow.style.display = `none`;
+        const parts = sel.value.split(`,`);
+        if (parts.length >= 3) {
+          tzEl.value = parts[2];
+        }
+      }
+      runConversion();
+    }
+
+    function loadConverterPreset(presetKey) {
+      const nameEl = document.getElementById(`conv-name`);
+      const dateEl = document.getElementById(`conv-date`);
+      const timeEl = document.getElementById(`conv-time`);
+      const cityEl = document.getElementById(`conv-city`);
+      const tzEl = document.getElementById(`conv-tz`);
+      const ayanEl = document.getElementById(`conv-ayanamsa`);
+      if (!dateEl || !timeEl || !cityEl || !tzEl) return;
+
+      if (presetKey === `demo1990`) {
+        if (nameEl) nameEl.value = `Demonstração Gilead 1990`;
+        dateEl.value = `1990-06-15`;
+        timeEl.value = `12:00`;
+        cityEl.value = `-23.55,-46.63,-3,São Paulo, Brasil`;
+        tzEl.value = `-3`;
+        if (ayanEl) ayanEl.value = `fagan`;
+      } else if (presetKey === `kislevStart`) {
+        if (nameEl) nameEl.value = `Abertura de Kislev 2026`;
+        dateEl.value = `2026-11-10`;
+        timeEl.value = `08:00`;
+        cityEl.value = `31.77,35.21,2,Jerusalém, Israel`;
+        tzEl.value = `2`;
+        if (ayanEl) ayanEl.value = `fagan`;
+      } else {
+        if (nameEl) nameEl.value = `Observação Atual (Kislev)`;
+        dateEl.value = `2026-12-01`;
+        timeEl.value = `20:00`;
+        cityEl.value = `-23.55,-46.63,-3,São Paulo, Brasil`;
+        tzEl.value = `-3`;
+        if (ayanEl) ayanEl.value = `fagan`;
+      }
+      const customRow = document.getElementById(`custom-coords-row`);
+      if (customRow) customRow.style.display = `none`;
+      runConversion();
+    }
+
+    function handleConverterSubmit(e) {
+      e.preventDefault();
+      runConversion();
+      setConverterStatus(`Cálculo astronômico e conversão Gilead atualizados.`, false);
+    }
+
+    function setConverterStatus(msg, isError) {
+      const el = document.getElementById(`converter-status`);
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.toggle(`is-error`, Boolean(isError));
+    }
+
+    function runConversion() {
+      const nameEl = document.getElementById(`conv-name`);
+      const dateEl = document.getElementById(`conv-date`);
+      const timeEl = document.getElementById(`conv-time`);
+      const cityEl = document.getElementById(`conv-city`);
+      const tzEl = document.getElementById(`conv-tz`);
+      const ayanEl = document.getElementById(`conv-ayanamsa`);
+      if (!dateEl || !timeEl || !cityEl || !tzEl || !ayanEl) return;
+
+      const dateVal = dateEl.value;
+      const timeVal = timeEl.value || `12:00`;
+      if (!dateVal) {
+        setConverterStatus(`Informe uma data gregoriana válida.`, true);
+        return;
+      }
+
+      const [yy, mm, dd] = dateVal.split(`-`).map(Number);
+      const [hh, min] = timeVal.split(`:`).map(Number);
+      const tz = parseFloat(tzEl.value) || 0;
+
+      let lat = -23.55, lon = -46.63, cityLabel = `São Paulo, Brasil`;
+      if (cityEl.value === `custom`) {
+        lat = parseFloat(document.getElementById(`conv-lat`)?.value) || 0;
+        lon = parseFloat(document.getElementById(`conv-lon`)?.value) || 0;
+        cityLabel = document.getElementById(`conv-custom-city`)?.value || `Local Personalizado`;
+      } else {
+        const parts = cityEl.value.split(`,`);
+        lat = parseFloat(parts[0]);
+        lon = parseFloat(parts[1]);
+        cityLabel = parts.slice(3).join(`,`).trim();
+      }
+
+      // Compute UTC Date object
+      const localMs = Date.UTC(yy, mm - 1, dd, hh, min, 0);
+      const utcMs = localMs - tz * 3600 * 1000;
+      const utcDate = new Date(utcMs);
+      const jd = toJulianDay(utcDate);
+
+      // Solar & Lunar longitudes
+      const sunTrop = solarLongitude(jd);
+      const moonTrop = lunarLongitude(jd);
+      const { prevNM, nextNM } = findBracketingNewMoons(jd);
+
+      const lunarAge = jd - prevNM;
+      const synodicLen = nextNM - prevNM;
+      const elong = norm360(moonTrop - sunTrop);
+      const illumPct = ((1 - Math.cos(deg2rad(elong))) / 2) * 100;
+
+      // Gilead day 1..29 (eliminating day 30!)
+      const gileadDayRaw = Math.floor(lunarAge) + 1;
+      const gileadDay = Math.min(29, Math.max(1, gileadDayRaw));
+      const gileadWeekdays = [`Yom Rishon`, `Yom Sheni`, `Yom Shelishi`, `Yom Revi'i`, `Yom Chamishi`, `Yom Shishi`, `Shabbat`];
+      const gileadWeekday = gileadWeekdays[(gileadDay - 1) % 7];
+      const gileadOctave = Math.floor((gileadDay - 1) / 7) + 1;
+
+      let phaseLabel = `Lua Nova`;
+      if (elong < 12 || elong > 348) phaseLabel = `Lua Nova`;
+      else if (elong < 82) phaseLabel = `Lua Crescente`;
+      else if (elong < 98) phaseLabel = `Quarto Crescente`;
+      else if (elong < 170) phaseLabel = `Gibosa Crescente`;
+      else if (elong <= 190) phaseLabel = `Lua Cheia`;
+      else if (elong < 262) phaseLabel = `Gibosa Minguante`;
+      else if (elong < 278) phaseLabel = `Quarto Minguante`;
+      else phaseLabel = `Lua Minguante`;
+
+      // Sidereal
+      const ayanMode = ayanEl.value;
+      const ayanInfo = computeAyanamsa(jd, ayanMode);
+      const moonSid = norm360(moonTrop - ayanInfo.deg);
+      const sunSid = norm360(sunTrop - ayanInfo.deg);
+      const sidSign = ZODIAC_SIGNS[Math.floor(moonSid / 30)];
+
+      // Nearest reference fixed star
+      const yearsJ2000 = (jd - 2451545.0) / 365.25;
+      const precDelta = yearsJ2000 * (50.290966 / 3600.0);
+      let nearestStar = null;
+      let minStarDist = 999;
+      for (let i = 0; i < FIXED_STARS.length; i++) {
+        const starTropAtEpoch = norm360(FIXED_STARS[i].tropJ2000 + precDelta);
+        let diff = Math.abs(moonTrop - starTropAtEpoch);
+        if (diff > 180) diff = 360 - diff;
+        if (diff < minStarDist) {
+          minStarDist = diff;
+          nearestStar = { name: FIXED_STARS[i].name, dist: diff };
+        }
+      }
+
+      // Sunset & Hebrew Day distinction
+      const sunsetH = estimateSunsetLocalHours(jd, lat, lon, tz);
+      const birthLocalH = hh + min / 60;
+      const afterSunset = sunsetH !== null && birthLocalH >= sunsetH;
+      const hebrewDayNote = sunsetH === null
+        ? `Latitude extrema`
+        : afterSunset
+          ? `Após pôr do sol (${formatHoursHHMM(sunsetH)}) → Dia hebraico seguinte`
+          : `Antes do pôr do sol (${formatHoursHHMM(sunsetH)}) → Mesmo dia civil`;
+
+      // Sefira symbolic link
+      const sefiraLink = elong < 45 || elong > 315 ? `Keter / Yesod (Início na Lua Nova)`
+        : elong < 135 ? `Chesed / Yesod (Expansão Crescente)`
+        : elong < 225 ? `Tiferet / Yesod (Plenitude da Lua Cheia)`
+        : `Binah / Gevurah (Recolhimento Minguante)`;
+
+      const utcFmt = `${String(utcDate.getUTCDate()).padStart(2,`0`)}/${String(utcDate.getUTCMonth()+1).padStart(2,`0`)}/${utcDate.getUTCFullYear()} ${String(utcDate.getUTCHours()).padStart(2,`0`)}:${String(utcDate.getUTCMinutes()).padStart(2,`0`)} UTC`;
+      const gregFmt = `${String(dd).padStart(2,`0`)}/${String(mm).padStart(2,`0`)}/${yy} ${timeVal}`;
+
+      lastConversionResult = {
+        label: (nameEl?.value || `Mapa de Estudo`).trim(),
+        gregFmt,
+        cityLabel,
+        tz,
+        utcFmt,
+        jd: jd.toFixed(5),
+        lunarAge: lunarAge.toFixed(2),
+        synodicLen: synodicLen.toFixed(2),
+        phaseLabel,
+        illumPct: illumPct.toFixed(1),
+        prevNewMoon: jdToUtcString(prevNM),
+        nextNewMoon: jdToUtcString(nextNM),
+        gileadDay,
+        gileadWeekday,
+        gileadOctave,
+        moonTropFmt: formatDegSign(moonTrop),
+        moonSidFmt: formatDegSign(moonSid),
+        sunSidFmt: formatDegSign(sunSid),
+        sidSign,
+        ayanLabel: ayanInfo.label,
+        ayanDelta: formatDegMin(ayanInfo.deg),
+        nearestStarName: nearestStar ? nearestStar.name : `—`,
+        nearestStarDist: nearestStar ? `${nearestStar.dist.toFixed(2)}°` : `—`,
+        hebrewDayNote,
+        sefiraLink,
+        dateVal,
+        timeVal,
+        cityVal: cityEl.value,
+        ayanMode
+      };
+
+      // Render Layer A
+      const elA = document.getElementById(`out-astronomy`);
+      if (elA) {
+        elA.innerHTML = `
+          <div class="kv-row"><span class="kv-k">Data Civil Local</span><span class="kv-v">${gregFmt} (UTC${tz >= 0 ? `+` + tz : tz})</span></div>
+          <div class="kv-row"><span class="kv-k">Localidade</span><span class="kv-v">${cityLabel}</span></div>
+          <div class="kv-row"><span class="kv-k">Normalização UTC</span><span class="kv-v sky">${utcFmt}</span></div>
+          <div class="kv-row"><span class="kv-k">Dia Juliano (JD)</span><span class="kv-v brass">${jd.toFixed(5)}</span></div>
+          <div class="kv-row"><span class="kv-k">Elongação Sol–Lua</span><span class="kv-v">${elong.toFixed(2)}°</span></div>
+        `;
+      }
+
+      // Render Layer B
+      const phaseBadge = document.getElementById(`out-phase-badge`);
+      if (phaseBadge) phaseBadge.textContent = phaseLabel;
+      const gHeadline = document.getElementById(`out-gilead-headline`);
+      if (gHeadline) gHeadline.textContent = `Dia ${gileadDay} • ${gileadWeekday}`;
+      const gSub = document.getElementById(`out-gilead-sub`);
+      if (gSub) gSub.textContent = `${gileadOctave}ª Oitava Gilead (Mês sem Dia 30)`;
+      renderMoonSvg(document.getElementById(`out-moon-svg`), lunarAge, synodicLen);
+
+      const elB = document.getElementById(`out-synodic`);
+      if (elB) {
+        elB.innerHTML = `
+          <div class="kv-row"><span class="kv-k">Idade da Lua (desde Lua Nova)</span><span class="kv-v brass">${lunarAge.toFixed(2)} dias (${illumPct.toFixed(1)}%)</span></div>
+          <div class="kv-row"><span class="kv-k">Lua Nova Anterior</span><span class="kv-v">${jdToUtcString(prevNM)}</span></div>
+          <div class="kv-row"><span class="kv-k">Lua Nova Seguinte</span><span class="kv-v">${jdToUtcString(nextNM)}</span></div>
+          <div class="kv-row"><span class="kv-k">Duração Real do Mês</span><span class="kv-v">${synodicLen.toFixed(2)} d (Gilead: 29d)</span></div>
+        `;
+      }
+
+      // Render Layer C
+      const sidBadge = document.getElementById(`out-sid-sign-badge`);
+      if (sidBadge) sidBadge.textContent = `${sidSign} Sideral`;
+      const elC = document.getElementById(`out-sidereal`);
+      if (elC) {
+        elC.innerHTML = `
+          <div class="kv-row"><span class="kv-k">Lua Sideral</span><span class="kv-v mint">${formatDegSign(moonSid)}</span></div>
+          <div class="kv-row"><span class="kv-k">Lua Tropical</span><span class="kv-v">${formatDegSign(moonTrop)}</span></div>
+          <div class="kv-row"><span class="kv-k">Sol Sideral</span><span class="kv-v">${formatDegSign(sunSid)}</span></div>
+          <div class="kv-row"><span class="kv-k">Ayanāṃśa Aplicado</span><span class="kv-v sky">${formatDegMin(ayanInfo.deg)} (${ayanMode})</span></div>
+          <div class="kv-row"><span class="kv-k">Estrela de Referência Próxima</span><span class="kv-v">${nearestStar.name} (${nearestStar.dist.toFixed(1)}°)</span></div>
+        `;
+      }
+
+      // Render Layer D
+      const elD = document.getElementById(`out-symbolic`);
+      if (elD) {
+        elD.innerHTML = `
+          <div class="kv-row"><span class="kv-k">Pôr do Sol Local</span><span class="kv-v sky">${hebrewDayNote}</span></div>
+          <div class="kv-row"><span class="kv-k">Abertura do Mês Gilead</span><span class="kv-v brass">Yom Rishon (Símbolo do 8)</span></div>
+          <div class="kv-row"><span class="kv-k">Ressonância Sefirótica</span><span class="kv-v">${sefiraLink}</span></div>
+          <div class="kv-row"><span class="kv-k">Estatuto Epistêmico</span><span class="kv-v">Leitura simbólica não-determinista</span></div>
+        `;
+      }
+    }
+
+    function saveCurrentProfile() {
+      if (!lastConversionResult) runConversion();
+      if (!lastConversionResult) return;
+      const entry = {
+        id: Date.now(),
+        label: lastConversionResult.label,
+        gregFmt: lastConversionResult.gregFmt,
+        cityLabel: lastConversionResult.cityLabel,
+        gileadDay: lastConversionResult.gileadDay,
+        gileadWeekday: lastConversionResult.gileadWeekday,
+        moonSidFmt: lastConversionResult.moonSidFmt,
+        phaseLabel: lastConversionResult.phaseLabel,
+        dateVal: lastConversionResult.dateVal,
+        timeVal: lastConversionResult.timeVal,
+        cityVal: lastConversionResult.cityVal,
+        tz: lastConversionResult.tz,
+        ayanMode: lastConversionResult.ayanMode
+      };
+      appState.savedProfiles.unshift(entry);
+      if (appState.savedProfiles.length > 12) appState.savedProfiles.pop();
+      renderSavedProfiles();
+      persistState();
+      setConverterStatus(`Mapa "${entry.label}" salvo na sua sessão.`, false);
+    }
+
+    function renderSavedProfiles() {
+      const container = document.getElementById(`saved-profiles-list`);
+      if (!container) return;
+      if (!appState.savedProfiles || appState.savedProfiles.length === 0) {
+        container.innerHTML = `
+          <div class="observation-well" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <span style="color:var(--on-surface-variant); font-size:0.9rem;">Nenhum mapa salvo ainda. Converta uma data acima e clique em <strong>Salvar no Histórico</strong> para comparar estudos.</span>
+            <button type="button" class="btn btn-sm btn-sky" onclick="loadConverterPreset('demo1990'); saveCurrentProfile();">Salvar Exemplo Demo</button>
+          </div>
+        `;
+        return;
+      }
+      let html = ``;
+      for (let i = 0; i < appState.savedProfiles.length; i++) {
+        const item = appState.savedProfiles[i];
+        html += `
+          <div class="saved-item">
+            <div>
+              <div style="font-weight:600; color:var(--on-surface);">${item.label}</div>
+              <div class="mono-num" style="font-size:0.8rem; color:var(--on-surface-variant);">
+                ${item.gregFmt} • ${item.cityLabel} → <span style="color:var(--primary);">Dia ${item.gileadDay} (${item.gileadWeekday})</span> · <span style="color:var(--positive);">${item.moonSidFmt}</span>
+              </div>
+            </div>
+            <div class="btn-group">
+              <button type="button" class="btn btn-sm" onclick="reloadSavedProfile(${item.id})">Carregar</button>
+              <button type="button" class="btn btn-sm" onclick="deleteSavedProfile(${item.id})">Remover</button>
+            </div>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function reloadSavedProfile(id) {
+      const item = appState.savedProfiles.find(x => x.id === id);
+      if (!item) return;
+      const setVal = (elId, v) => { const el = document.getElementById(elId); if (el) el.value = v; };
+      setVal(`conv-name`, item.label);
+      setVal(`conv-date`, item.dateVal);
+      setVal(`conv-time`, item.timeVal);
+      setVal(`conv-city`, item.cityVal);
+      setVal(`conv-tz`, item.tz);
+      setVal(`conv-ayanamsa`, item.ayanMode);
+      applyCityDefaults();
+      setConverterStatus(`Mapa "${item.label}" carregado no conversor.`, false);
+    }
+
+    function deleteSavedProfile(id) {
+      appState.savedProfiles = appState.savedProfiles.filter(x => x.id !== id);
+      renderSavedProfiles();
+      persistState();
+    }
+
+    function clearSavedHistory(btn) {
+      if (!appState.savedProfiles.length) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar Limpeza`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Limpar Histórico`;
+      appState.savedProfiles = [];
+      renderSavedProfiles();
+      persistState();
+      setConverterStatus(`Histórico de mapas limpo.`, false);
+    }
+
+    function exportCurrentReport() {
+      if (!lastConversionResult) runConversion();
+      if (!lastConversionResult) return;
+      const r = lastConversionResult;
+      const reportText = [
+        `CURSO GILEAD — RELATÓRIO ASTRONÔMICO E QABBALÍSTICO`,
+        `===================================================`,
+        `Identificação: ${r.label}`,
+        ``,
+        `[A] DADOS ASTRONÔMICOS CALCULADOS`,
+        `Data Civil Local: ${r.gregFmt} (UTC${r.tz >= 0 ? `+` + r.tz : r.tz})`,
+        `Localidade: ${r.cityLabel}`,
+        `Tempo Universal (UTC): ${r.utcFmt}`,
+        `Dia Juliano (JD): ${r.jd}`,
+        ``,
+        `[B] CICLO SINÓDICO E CONVENÇÃO GILEAD`,
+        `Dia Lunar Gilead: Dia ${r.gileadDay} de 29 (${r.gileadWeekday}, ${r.gileadOctave}ª Oitava — sem dia 30)`,
+        `Idade da Lua: ${r.lunarAge} dias (Mês real: ${r.synodicLen} dias)`,
+        `Fase Lunar: ${r.phaseLabel} (${r.illumPct}% iluminada)`,
+        `Lua Nova Anterior: ${r.prevNewMoon}`,
+        `Lua Nova Seguinte: ${r.nextNewMoon}`,
+        ``,
+        `[C] COORDENADAS SIDERAIS E ESTRELAS FIXAS`,
+        `Longitude Sideral da Lua: ${r.moonSidFmt}`,
+        `Longitude Tropical da Lua: ${r.moonTropFmt}`,
+        `Referencial Sideral: ${r.ayanLabel} (Δ ${r.ayanDelta})`,
+        `Estrela de Referência Próxima: ${r.nearestStarName} (${r.nearestStarDist})`,
+        ``,
+        `[D] DIA HEBRAICO E LEITURA SIMBÓLICA (NÃO-DETERMINISTA)`,
+        `Pôr do Sol / Dia Hebraico: ${r.hebrewDayNote}`,
+        `Ressonância Sefirótica: ${r.sefiraLink}`,
+        ``,
+        `Nota Metodológica: Os dados astronômicos (A, B, C) são separados das convenções Gilead`,
+        `e das interpretações simbólicas qabbalísticas (D).`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: reportText,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `relatorio-gilead-${r.dateVal}.txt`
+        });
+        setConverterStatus(`Relatório exportado via sistema Gilead.`, false);
+      } else {
+        setConverterStatus(`Relatório pronto (${r.dateVal}). Exportação ativa no ambiente Notebook.`, false);
+      }
+    }
+
+    /* =====================================================================
+       PAGE 5: TREE OF LIFE, CLASSICAL PLANETS & GEMATRIA
+       ===================================================================== */
+    function renderTreeOfLife() {
+      const nodesGroup = document.getElementById(`tree-nodes`);
+      if (!nodesGroup) return;
+      let html = ``;
+      for (let i = 0; i < SEFIROT_DATA.length; i++) {
+        const s = SEFIROT_DATA[i];
+        const isActive = s.id === appState.selectedSefira;
+        html += `
+          <g class="sefira-node ${isActive ? `is-active` : ``}" onclick="selectSefira('${s.id}')" tabindex="0" role="button" aria-label="${s.name} - ${s.pt}">
+            <circle class="sefira-ring" cx="${s.x}" cy="${s.y}" r="22"/>
+            <text x="${s.x}" y="${s.y - 2}" text-anchor="middle" fill="var(--on-surface)" font-family="EB Garamond, serif" font-size="11.5" font-weight="500">${s.name}</text>
+            <text x="${s.x}" y="${s.y + 10}" text-anchor="middle" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="8">${s.pt}</text>
+          </g>
+        `;
+      }
+      nodesGroup.innerHTML = html;
+      renderSefiraDetails();
+    }
+
+    function selectSefira(id) {
+      appState.selectedSefira = id;
+      renderTreeOfLife();
+      persistState();
+    }
+
+    function renderSefiraDetails() {
+      const s = SEFIROT_DATA.find(x => x.id === appState.selectedSefira) || SEFIROT_DATA[8];
+      const tradEl = document.getElementById(`qab-tradition-select`);
+      const isYetzirah = tradEl && tradEl.value === `yetzirah`;
+
+      const setTxt = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+      setTxt(`sef-num-label`, `Sefirá ${s.num} • Pilar ${s.pillar}`);
+      setTxt(`sef-planet-badge`, isYetzirah ? s.planetYetz.split(` `)[0] : s.planetHerm.split(` `)[0]);
+      setTxt(`sef-title`, `${s.name} — ${s.pt}`);
+      setTxt(`sef-desc`, s.desc);
+      setTxt(`sef-planet-val`, isYetzirah ? s.planetYetz : s.planetHerm);
+      setTxt(`sef-source-val`, isYetzirah ? `Sefer Yetzirah (Recensão Gra / Ari)` : `Síntese Qabbalística Clássica`);
+      setTxt(`sef-gilead-val`, s.gilead);
+    }
+
+    function renderPlanetsSelector() {
+      const wrap = document.getElementById(`planets-selector`);
+      if (!wrap) return;
+      let html = ``;
+      for (let i = 0; i < PLANETS_DATA.length; i++) {
+        const p = PLANETS_DATA[i];
+        html += `
+          <button type="button" class="btn btn-sm" onclick="selectSefira('${p.sefira}')" title="${p.meaning}">
+            ${p.name}
+          </button>
+        `;
+      }
+      wrap.innerHTML = html;
+    }
+
+    function renderHebrewKeyboard() {
+      const wrap = document.getElementById(`hebrew-keyboard`);
+      if (!wrap) return;
+      let html = ``;
+      for (let i = 0; i < HEBREW_LETTERS.length; i++) {
+        const l = HEBREW_LETTERS[i];
+        html += `
+          <button type="button" class="heb-key" onclick="appendGematriaLetter('${l.ch}')">
+            <span>${l.ch}</span>
+            <span class="g-val">${l.val}</span>
+          </button>
+        `;
+      }
+      wrap.innerHTML = html;
+      updateGematriaDisplay();
+    }
+
+    const GEMATRIA_PRESETS = {
+      kislev:   { word: `כסלו`, meaning: `Kislev (Mês da Lua Nova 10/11)` },
+      levanah:  { word: `לבנה`, meaning: `Levanah (Lua)` },
+      chodesh:  { word: `חדש`,  meaning: `Chodesh (Mês / Renovação)` },
+      shemonah: { word: `שמנה`, meaning: `Shemonah (Oito — Série Infinita)` },
+      chet:     { word: `חית`,  meaning: `Chet (Letra 8 · Vida)` }
+    };
+
+    function loadGematriaPreset(presetKey) {
+      const p = GEMATRIA_PRESETS[presetKey] || GEMATRIA_PRESETS.kislev;
+      appState.gematriaWord = p.word;
+      appState.gematriaMeaning = p.meaning;
+      updateGematriaDisplay();
+      persistState();
+    }
+
+    function appendGematriaLetter(ch) {
+      appState.gematriaWord = (appState.gematriaWord || ``) + ch;
+      appState.gematriaMeaning = `Composição personalizada em estudo`;
+      updateGematriaDisplay();
+      persistState();
+    }
+
+    function clearGematriaWord() {
+      appState.gematriaWord = ``;
+      appState.gematriaMeaning = `Selecione uma palavra-chave ou clique nas letras hebraicas`;
+      updateGematriaDisplay();
+      persistState();
+    }
+
+    function updateGematriaDisplay() {
+      const word = appState.gematriaWord || ``;
+      const map = {};
+      for (let i = 0; i < HEBREW_LETTERS.length; i++) map[HEBREW_LETTERS[i].ch] = HEBREW_LETTERS[i].val;
+      let sum = 0;
+      const parts = [];
+      for (const ch of word) {
+        if (map[ch]) {
+          sum += map[ch];
+          parts.push(`${ch}(${map[ch]})`);
+        }
+      }
+      const wEl = document.getElementById(`gem-word-display`);
+      const mEl = document.getElementById(`gem-meaning-display`);
+      const sEl = document.getElementById(`gem-sum-display`);
+      const bEl = document.getElementById(`gem-breakdown`);
+      const badgeEl = document.getElementById(`gem-total-badge`);
+
+      if (wEl) wEl.textContent = word || `—`;
+      if (mEl) mEl.textContent = appState.gematriaMeaning;
+      if (sEl) sEl.textContent = String(sum);
+      if (bEl) bEl.textContent = parts.length ? parts.join(` + `) : `Nenhuma letra selecionada`;
+      if (badgeEl) badgeEl.textContent = `Valor: ${sum}`;
+    }
+
+    /* =====================================================================
+       STATE PERSISTENCE & SCROLL REVEAL
+       ===================================================================== */
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            selectedKislevDay: appState.selectedKislevDay,
+            selectedSefira: appState.selectedSefira,
+            gematriaWord: appState.gematriaWord,
+            gematriaMeaning: appState.gematriaMeaning,
+            savedProfiles: appState.savedProfiles
+          });
+        } catch (err) {
+          // Safe fallback in isolated environments
+        }
+      }
+    }
+
+    function setupScrollReveal() {
+      const targets = document.querySelectorAll(`.panel, .panel-low, .metric-tile, .pardes-card`);
+      if (!(`IntersectionObserver` in window)) return;
+      const obs = new IntersectionObserver((entries) => {
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add(`is-visible`);
+            obs.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.08 });
+      for (let i = 0; i < targets.length; i++) {
+        targets[i].classList.add(`reveal-item`);
+        obs.observe(targets[i]);
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.selectedKislevDay === `number`) appState.selectedKislevDay = saved.selectedKislevDay;
+            if (typeof saved.selectedSefira === `string`) appState.selectedSefira = saved.selectedSefira;
+            if (typeof saved.gematriaWord === `string`) appState.gematriaWord = saved.gematriaWord;
+            if (typeof saved.gematriaMeaning === `string`) appState.gematriaMeaning = saved.gematriaMeaning;
+            if (Array.isArray(saved.savedProfiles)) appState.savedProfiles = saved.savedProfiles;
+          }
+        } catch (err) {
+          // Ignore if no prior state
+        }
+      }
+
+      renderKislevCalendar();
+      updatePrecessionDiagram();
+      runConversion();
+      renderSavedProfiles();
+      renderTreeOfLife();
+      renderPlanetsSelector();
+      renderHebrewKeyboard();
+      setupScrollReveal();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
