@@ -1,0 +1,2569 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="nocturne">
+  <title>Observatório Lunar Tebeth — Painel de Monitoramento Gilead &amp; Talmud Babilônico</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Prussian midnight steps (Nocturne) */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Semantic tokens */
+      --positive: #52d19c;
+      --warning: #dfaa5b;
+      --focus: #dfaa5b;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--data-3) 13%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 13%, transparent);
+      --shadow-well: inset 0 0 0 1px var(--outline-variant);
+      --moon-shadow: rgba(10, 16, 29, 0.92);
+
+      /* Dashboard type scale */
+      --display-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 0.65vw, 1.75rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-medium: 320ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1280px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top Observatory Command Bar */
+    .topbar {
+      background: var(--surface-container-low);
+      border-bottom: var(--hairline);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .brand-name {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface);
+    }
+    .brand-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .telemetry-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .coord-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .coord-pill strong {
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .coord-pill.is-brass strong {
+      color: var(--primary);
+    }
+
+    /* Milestone Ticker Bar */
+    .ticker-bar {
+      background: var(--background);
+      border-bottom: var(--hairline);
+    }
+    .ticker-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: var(--space-sm) var(--space-lg);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--outline) var(--background);
+    }
+    .ticker-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      white-space: nowrap;
+      padding-right: var(--space-sm);
+      border-right: var(--hairline);
+      flex-shrink: 0;
+    }
+    .ticker-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+      cursor: pointer;
+      min-height: 36px;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .ticker-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      box-shadow: 0 0 0 1px var(--outline);
+    }
+    .ticker-btn.is-active {
+      background: var(--brass-tint);
+      color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .ticker-tag {
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+    .ticker-btn.is-shabbat .ticker-tag,
+    .ticker-btn.is-active .ticker-tag {
+      color: var(--primary);
+    }
+    .ticker-btn.is-mint .ticker-tag {
+      color: var(--data-3);
+    }
+
+    /* Hero Header */
+    .hero-header {
+      background-color: var(--surface-container-low);
+      background-image: var(--brass-glow);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-lg);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: var(--space-sm) 0 0 0;
+    }
+    .hero-lede {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+      line-height: 1.58;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container-high);
+      box-shadow: 0 0 0 1px var(--outline);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+      color: var(--on-primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: 0 var(--space-sm);
+    }
+    .btn.is-selected {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      box-shadow: 0 0 0 1px var(--tertiary);
+    }
+    .btn-brass.is-selected {
+      background: var(--brass-tint);
+      color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    /* Panels & Typography Helpers */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+      margin-bottom: var(--space-lg);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-sub {
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 65ch;
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0;
+    }
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--data-3);
+      border-color: color-mix(in srgb, var(--data-3) 35%, transparent);
+    }
+    .badge-coral {
+      background: var(--coral-tint);
+      color: var(--data-4);
+      border-color: color-mix(in srgb, var(--data-4) 35%, transparent);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: clamp(1.85rem, 1.5rem + 1vw, 2.35rem);
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+    .kpi-value.is-brass {
+      color: var(--primary);
+    }
+    .kpi-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Primary Monitor Split: Calendar + Inspector */
+    .monitor-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .calendar-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Day 0 Pre-Month Entry Banner */
+    .premonth-btn {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .premonth-btn:hover {
+      background: var(--surface-container-high);
+      box-shadow: 0 0 0 1px var(--outline);
+    }
+    .premonth-btn.is-selected {
+      background: var(--surface-container-high);
+      box-shadow: 0 0 0 2px var(--tertiary);
+    }
+    .premonth-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .premonth-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .premonth-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    /* 7-Column Hebrew Week Calendar */
+    .calendar-scroll {
+      overflow-x: auto;
+      padding-bottom: var(--space-xs);
+    }
+    .weekday-headers {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(84px, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .weekday-cell {
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      text-align: center;
+    }
+    .weekday-cell.is-shabbat-col {
+      background: var(--primary-container);
+      border-color: color-mix(in srgb, var(--primary) 40%, transparent);
+    }
+    .weekday-hebrew {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface);
+    }
+    .weekday-cell.is-shabbat-col .weekday-hebrew {
+      color: var(--primary);
+    }
+    .weekday-ord {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(84px, 1fr));
+      gap: var(--space-sm);
+    }
+    .day-cell {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 112px;
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .day-cell:hover {
+      background: var(--surface-container-high);
+      box-shadow: 0 0 0 1px var(--outline);
+    }
+    .day-cell.is-shabbat {
+      background: linear-gradient(180deg, var(--primary-container) 0%, var(--surface-container-low) 100%);
+      border-color: color-mix(in srgb, var(--primary) 42%, transparent);
+    }
+    .day-cell.is-today {
+      box-shadow: 0 0 0 1px var(--data-3);
+    }
+    .day-cell.is-closing {
+      background: linear-gradient(180deg, color-mix(in srgb, var(--tertiary) 12%, var(--surface-container-low)) 0%, var(--surface-container-low) 100%);
+      border-color: color-mix(in srgb, var(--tertiary) 45%, transparent);
+    }
+    .day-cell.is-selected {
+      background: var(--surface-container-high);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .day-cell.is-dimmed {
+      opacity: 0.28;
+    }
+    .day-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .day-num {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 500;
+      line-height: 1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .day-cell.is-shabbat .day-num {
+      color: var(--primary);
+    }
+    .day-greg {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .day-mid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: var(--space-xs) 0;
+    }
+    .day-tag {
+      font-family: var(--font-label);
+      font-size: 0.65rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      line-height: 1.25;
+    }
+    .day-cell.is-shabbat .day-tag {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .day-cell.is-today .day-tag {
+      color: var(--data-3);
+      font-weight: 600;
+    }
+    .day-cell.is-closing .day-tag {
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    .calendar-end-note {
+      grid-column: span 6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--background);
+      border: 1px dashed var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+
+    .calendar-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .swatch-brass { background: var(--primary); }
+    .swatch-sky { background: var(--tertiary); }
+    .swatch-mint { background: var(--data-3); }
+    .swatch-coral { background: var(--data-4); }
+
+    /* Inspector Rail */
+    .inspector-panel {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .inspector-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .inspector-nav {
+      display: flex;
+      gap: var(--space-xs);
+    }
+    .moon-stage {
+      display: flex;
+      align-items: center;
+      gap: var(--space-lg);
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+    .moon-disk-lg {
+      width: 84px;
+      height: 84px;
+      flex-shrink: 0;
+    }
+    .inspector-title {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 500;
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .inspector-greg {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      margin: var(--space-xs) 0 0 0;
+    }
+    .telemetry-kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .telemetry-kv {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .kv-label {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .kv-value {
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+      display: block;
+    }
+    .inspector-rule {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      padding: var(--space-md);
+    }
+    .inspector-rule h3 {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .inspector-rule p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    /* Astronomical Mechanics Section */
+    .astro-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .orbital-stage {
+      width: 100%;
+      min-height: 310px;
+      display: block;
+    }
+    .slider-controls {
+      display: grid;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .control-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 110px auto;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .range-input {
+      width: 100%;
+      accent-color: var(--primary);
+      height: 44px;
+      cursor: pointer;
+    }
+    .text-input, .select-input {
+      height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .orbital-readout {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .chart-box {
+      position: relative;
+      min-height: 320px;
+      width: 100%;
+    }
+    .chart-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .delta-callout {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .delta-callout p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Step-by-step Algorithm Section */
+    .algo-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .step-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .step-btn {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .step-btn:hover {
+      background: var(--surface-container-high);
+      box-shadow: 0 0 0 1px var(--outline);
+    }
+    .step-btn.is-active {
+      background: var(--surface-container-high);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .step-num {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--hairline);
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+    .step-btn.is-active .step-num {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .step-head {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .step-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-top: var(--space-xs);
+    }
+    .algo-detail {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .algo-diagram-svg {
+      width: 100%;
+      min-height: 210px;
+      display: block;
+    }
+
+    /* Ledger Table Section */
+    .table-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      max-height: 430px;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--background);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    thead th {
+      position: sticky;
+      top: 0;
+      background: var(--surface-container-low);
+      border-bottom: var(--hairline-strong);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+      z-index: 2;
+    }
+    tbody tr {
+      border-bottom: var(--hairline);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    tbody tr:hover {
+      background: var(--surface-container-high);
+    }
+    tbody tr.is-row-selected {
+      background: var(--brass-tint);
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      vertical-align: middle;
+    }
+    .td-mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .td-right {
+      text-align: right;
+    }
+
+    /* Citations & Q&A */
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .quote-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .quote-text {
+      font-family: var(--font-headline);
+      font-size: 1.18rem;
+      line-height: 1.48;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .quote-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+    }
+
+    .qa-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .qa-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .qa-card h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .qa-card p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+      line-height: 1.58;
+    }
+
+    .sources-footer {
+      background: var(--surface-container-low);
+      border-top: var(--hairline);
+      padding: var(--space-xl) var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .sources-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Responsive rules */
+    @media (max-width: 980px) {
+      .monitor-split,
+      .astro-grid,
+      .algo-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-sm);
+      }
+      .topbar-inner,
+      .ticker-inner {
+        padding: var(--space-sm) var(--space-md);
+      }
+      .hero-header,
+      .panel {
+        padding: var(--space-md);
+      }
+      .control-row,
+      .table-controls,
+      .orbital-readout {
+        grid-template-columns: 1fr;
+      }
+      .telemetry-kv-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Observatory Command Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-lockup">
+        <!-- Custom SVG Observatory Logo -->
+        <svg class="brand-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="32" cy="32" r="28" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="2 3"/>
+          <circle cx="32" cy="32" r="21" stroke="var(--tertiary)" stroke-width="1.2" opacity="0.65"/>
+          <line x1="32" y1="2" x2="32" y2="10" stroke="var(--primary)" stroke-width="1.5"/>
+          <line x1="32" y1="54" x2="32" y2="62" stroke="var(--primary)" stroke-width="1.5"/>
+          <line x1="2" y1="32" x2="10" y2="32" stroke="var(--tertiary)" stroke-width="1.5"/>
+          <line x1="54" y1="32" x2="62" y2="32" stroke="var(--tertiary)" stroke-width="1.5"/>
+          <path d="M36 18C27.5 19.2 22 26.2 23.2 34.6C24.3 42.1 30.8 47.4 38.2 46.8C32.4 45.2 28.6 39.8 29.2 33.4C29.8 26.8 34.4 21.4 40.6 19.2C39.1 18.4 37.6 18 36 18Z" fill="var(--primary)"/>
+          <circle cx="44" cy="24" r="2.2" fill="var(--tertiary)"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">Observatório Lunar Tebeth</span>
+          <span class="brand-sub">Monitor Gilead &amp; Talmud Babilônico · 29 Dias</span>
+        </div>
+      </div>
+
+      <div class="telemetry-strip">
+        <span class="coord-pill">Janela: <strong>09/12/2026 – 06/01/2027</strong></span>
+        <span class="coord-pill is-brass">Ciclo: <strong>29 Dias Estritos</strong></span>
+        <span class="coord-pill">Referência: <strong>14/12/2026 · Dia 6</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Milestone Signal Ticker -->
+  <nav class="ticker-bar" aria-label="Marcos do ciclo lunar de Tebeth">
+    <div class="ticker-inner" id="ticker-strip">
+      <span class="ticker-label">Sinais do Ciclo</span>
+      <button type="button" class="ticker-btn" data-select-day="0" onclick="selectDay(0)">
+        <span class="ticker-tag">08/12</span> Entrada da Lua Nova (Conjunção)
+      </button>
+      <button type="button" class="ticker-btn is-brass" data-select-day="1" onclick="selectDay(1)">
+        <span class="ticker-tag">09/12</span> Dia 1 · Yom Rishon (Apélio 3º dia)
+      </button>
+      <button type="button" class="ticker-btn is-mint" data-select-day="6" onclick="selectDay(6)">
+        <span class="ticker-tag">HOJE 14/12</span> Dia 6 · Yom Shishi
+      </button>
+      <button type="button" class="ticker-btn is-shabbat" data-select-day="7" onclick="selectDay(7)">
+        <span class="ticker-tag">15/12</span> Dia 7 · Shabbat I
+      </button>
+      <button type="button" class="ticker-btn is-shabbat" data-select-day="14" onclick="selectDay(14)">
+        <span class="ticker-tag">22/12</span> Dia 14 · Shabbat II
+      </button>
+      <button type="button" class="ticker-btn is-shabbat" data-select-day="21" onclick="selectDay(21)">
+        <span class="ticker-tag">29/12</span> Dia 21 · Shabbat III
+      </button>
+      <button type="button" class="ticker-btn is-shabbat" data-select-day="28" onclick="selectDay(28)">
+        <span class="ticker-tag">05/01</span> Dia 28 · Shabbat IV
+      </button>
+      <button type="button" class="ticker-btn" data-select-day="29" onclick="selectDay(29)">
+        <span class="ticker-tag">06/01</span> Dia 29 · Próxima Lua Nova
+      </button>
+    </div>
+  </nav>
+
+  <main class="page-grid">
+
+    <!-- Hero Header -->
+    <section class="hero-header" aria-labelledby="page-title">
+      <div class="hero-top">
+        <div>
+          <h1 class="title" id="page-title">Calendário de <em>Tebeth</em> &amp; Algoritmo Lunar Hebreu</h1>
+          <p class="deck-brass">09/12/2026 A 06/01/2027 · CICLO DE 29 DIAS · MODELO GILEAD &amp; TALMUD BABILÔNICO</p>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" onclick="jumpToMilestone(1)">Ir para Dia 1 (09/12)</button>
+          <button type="button" class="btn" onclick="jumpToMilestone(6)">Hoje (14/12 · Dia 6)</button>
+          <button type="button" class="btn" onclick="jumpToMilestone(29)">Dia 29 (06/01/2027)</button>
+        </div>
+      </div>
+      <p class="hero-lede">
+        Painel analítico para monitoramento do mês lunar de Tebeth em estritos 29 dias. O modelo integra a entrada da Lua Nova em 8/12, os movimentos orbitais de periélio (2 dias) e apélio no terceiro dia até o surgimento visível em 9/12 (<em>Yom Rishon</em>), a divisão dos 4 <em>Shabbats</em> nos dias 7, 14, 21 e 28, e a mecânica astronômica entre o ciclo sideral (27,3 dias) e o mês sinódico (29,5 dias).
+      </p>
+    </section>
+
+    <!-- Top-Line KPI Row -->
+    <section class="kpi-grid" aria-label="Indicadores principais do ciclo">
+      <article class="kpi-card">
+        <span class="mono-label">Mês Civil de Tebeth</span>
+        <div class="kpi-value is-brass">29 dias</div>
+        <span class="kpi-note">09/12/2026 até 06/01/2027 · Contagem integral</span>
+      </article>
+      <article class="kpi-card">
+        <span class="mono-label">Mês Sinódico (Molad)</span>
+        <div class="kpi-value">29,5 dias</div>
+        <span class="kpi-note">29d 12h 44m 3,3s · Talmud RH 25a</span>
+      </article>
+      <article class="kpi-card">
+        <span class="mono-label">Ciclo Sideral &amp; Delta</span>
+        <div class="kpi-value">27,3 dias</div>
+        <span class="kpi-note">+2,2 dias de diferença sinódica solar</span>
+      </article>
+      <article class="kpi-card">
+        <span class="mono-label">Estrutura Semanal Fixa</span>
+        <div class="kpi-value">4 Shabbats</div>
+        <span class="kpi-note">Dias 7, 14, 21 e 28 · Dia 29 fecha o ciclo</span>
+      </article>
+    </section>
+
+    <!-- Primary Monitor Split: Interactive 29-Day Calendar + Telemetry Inspector -->
+    <section class="monitor-split" aria-label="Monitor do calendário de Tebeth e inspetor diário">
+      <div class="panel">
+        <div class="section-head">
+          <div>
+            <p class="coord-label">Fig. 01 · Grade Lunar Ordinal</p>
+            <h2 class="section-title">Calendário Interativo de Tebeth (29 Dias)</h2>
+            <p class="section-sub">Início visível em 09/12/2026 (Yom Rishon) até a próxima Lua Nova em 06/01/2027 (Dia 29).</p>
+          </div>
+          <span class="badge badge-brass" id="calendar-count-badge">29 dias ativos</span>
+        </div>
+
+        <div class="calendar-toolbar">
+          <div class="filter-group" role="group" aria-label="Filtros do calendário">
+            <button type="button" class="btn btn-sm is-selected" data-cal-filter="all" onclick="setCalendarFilter('all')">Todos os 29 dias</button>
+            <button type="button" class="btn btn-sm" data-cal-filter="shabbat" onclick="setCalendarFilter('shabbat')">4 Shabbats (7, 14, 21, 28)</button>
+            <button type="button" class="btn btn-sm" data-cal-filter="milestones" onclick="setCalendarFilter('milestones')">Marcos Lunares</button>
+          </div>
+          <span class="mono-label" id="filter-status-label">Exibindo ciclo completo de Tebeth</span>
+        </div>
+
+        <!-- Pre-month astronomical entry: 08/12/2026 -->
+        <button type="button" class="premonth-btn" id="premonth-day-0" onclick="selectDay(0)">
+          <div class="premonth-left">
+            <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true">
+              <circle cx="19" cy="19" r="15" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="3 2"/>
+              <circle cx="19" cy="19" r="3" fill="var(--tertiary)"/>
+            </svg>
+            <div>
+              <h3 class="premonth-title">Pré-Mês · 08/12/2026 — Entrada da Lua Nova (Conjunção)</h3>
+              <p class="premonth-desc">Dia de conjunção oculta anterior ao estabelecimento de Tebeth. Transição em periélio (2 dias) até a visibilidade no apélio do 3º dia.</p>
+            </div>
+          </div>
+          <span class="badge">Dia 0 · Conjunção</span>
+        </button>
+
+        <div class="calendar-scroll">
+          <div class="weekday-headers">
+            <div class="weekday-cell">
+              <span class="weekday-hebrew">Yom Rishon</span>
+              <span class="weekday-ord">1º Dia</span>
+            </div>
+            <div class="weekday-cell">
+              <span class="weekday-hebrew">Yom Sheni</span>
+              <span class="weekday-ord">2º Dia</span>
+            </div>
+            <div class="weekday-cell">
+              <span class="weekday-hebrew">Yom Shlishi</span>
+              <span class="weekday-ord">3º Dia</span>
+            </div>
+            <div class="weekday-cell">
+              <span class="weekday-hebrew">Yom Revi'i</span>
+              <span class="weekday-ord">4º Dia</span>
+            </div>
+            <div class="weekday-cell">
+              <span class="weekday-hebrew">Yom Chamishi</span>
+              <span class="weekday-ord">5º Dia</span>
+            </div>
+            <div class="weekday-cell">
+              <span class="weekday-hebrew">Yom Shishi</span>
+              <span class="weekday-ord">6º Dia</span>
+            </div>
+            <div class="weekday-cell is-shabbat-col">
+              <span class="weekday-hebrew">Shabbat</span>
+              <span class="weekday-ord">7º Dia</span>
+            </div>
+          </div>
+
+          <div class="calendar-grid" id="tebeth-calendar-grid">
+            <!-- Populated dynamically by JS for Days 1..29 + closing 29-day note -->
+          </div>
+        </div>
+
+        <div class="calendar-legend">
+          <span class="legend-item"><span class="legend-swatch swatch-brass"></span> 4 Shabbats (Dias 7, 14, 21, 28)</span>
+          <span class="legend-item"><span class="legend-swatch swatch-sky"></span> Marcos Lunares (08/12, Dia 1 · 09/12, Dia 29 · 06/01)</span>
+          <span class="legend-item"><span class="legend-swatch swatch-mint"></span> Referência Atual (14/12/2026 · Dia 6)</span>
+        </div>
+      </div>
+
+      <!-- Right Rail: Telemetry Inspector -->
+      <aside class="panel inspector-panel" aria-labelledby="inspector-heading">
+        <div class="inspector-header">
+          <div>
+            <p class="coord-label">Telemetria Diária</p>
+            <h2 class="section-title" id="inspector-heading">Inspetor do Ciclo</h2>
+          </div>
+          <div class="inspector-nav">
+            <button type="button" class="btn btn-sm" id="btn-prev-day" onclick="stepSelectedDay(-1)" aria-label="Dia anterior">
+              <i data-lucide="chevron-left" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="btn btn-sm" id="btn-next-day" onclick="stepSelectedDay(1)" aria-label="Próximo dia">
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="moon-stage">
+          <div class="moon-disk-lg" id="inspector-moon-svg" aria-hidden="true"></div>
+          <div>
+            <span class="badge badge-brass" id="inspector-badge">Dia 6 de 29</span>
+            <h3 class="inspector-title" id="inspector-title">6 de Tebeth</h3>
+            <p class="inspector-greg" id="inspector-greg">14 de dezembro de 2026 · Yom Shishi</p>
+          </div>
+        </div>
+
+        <div class="telemetry-kv-grid">
+          <div class="telemetry-kv">
+            <span class="kv-label">Dia Hebraico</span>
+            <span class="kv-value" id="kv-hebrew">Yom Shishi (6º)</span>
+          </div>
+          <div class="telemetry-kv">
+            <span class="kv-label">Iluminação Lunar</span>
+            <span class="kv-value" id="kv-illum">36% (Crescente)</span>
+          </div>
+          <div class="telemetry-kv">
+            <span class="kv-label">Ciclo Sinódico (29,5d)</span>
+            <span class="kv-value" id="kv-synodic">Dia 6,0 / 29,5</span>
+          </div>
+          <div class="telemetry-kv">
+            <span class="kv-label">Posição Sideral (27,3d)</span>
+            <span class="kv-value" id="kv-sidereal">79,1° / 360°</span>
+          </div>
+        </div>
+
+        <div class="inspector-rule">
+          <h3 id="inspector-rule-title">Estado no Algoritmo Gilead &amp; Talmud</h3>
+          <p id="inspector-rule-body">Carregando telemetria...</p>
+        </div>
+
+        <div class="observation-well">
+          <span class="mono-label">Contagem para o Fechamento de 29 Dias</span>
+          <p style="margin: var(--space-xs) 0 0 0; font-size: 0.875rem; color: var(--on-surface-variant);" id="inspector-countdown">
+            Faltam 23 dias até o Dia 29 (06/01/2027 · próxima Lua Nova).
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Astronomical Cycle Visualization Section -->
+    <section class="panel" aria-labelledby="astro-title">
+      <div class="section-head">
+        <div>
+          <p class="coord-label">Fig. 02 · Mecânica Orbital</p>
+          <h2 class="section-title" id="astro-title">Ciclo Sinódico (29,5d), Sideral (27,3d) e Diferença de 2,2 Dias</h2>
+          <p class="section-sub">Simule o movimento da Terra e da Lua para observar por que o ciclo das fases exige +2,2 dias além da órbita sideral.</p>
+        </div>
+        <span class="badge">Ohio State Ast161 · CycleCalcs</span>
+      </div>
+
+      <div class="astro-grid">
+        <!-- Orbital Simulator -->
+        <div class="observation-well">
+          <svg class="orbital-stage" id="orbital-svg" viewBox="0 0 540 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Simulador orbital do ciclo sideral de 27,3 dias e ciclo sinódico de 29,5 dias">
+            <defs>
+              <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="var(--primary)" stop-opacity="0.4"/>
+                <stop offset="100%" stop-color="var(--primary)" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <!-- Fixed stars reference grid -->
+            <line x1="20" y1="30" x2="520" y2="30" stroke="var(--outline-variant)" stroke-dasharray="3 4"/>
+            <text x="24" y="22" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="10">ESTRELAS FIXAS (REFERÊNCIA SIDERAL 0°)</text>
+            <circle cx="80" cy="48" r="1.5" fill="var(--on-surface)" opacity="0.6"/>
+            <circle cx="210" cy="42" r="1.5" fill="var(--tertiary)" opacity="0.8"/>
+            <circle cx="350" cy="52" r="1.5" fill="var(--on-surface)" opacity="0.6"/>
+            <circle cx="475" cy="45" r="2" fill="var(--primary)" opacity="0.8"/>
+
+            <!-- Sun -->
+            <circle cx="95" cy="185" r="56" fill="url(#sunGlow)"/>
+            <circle cx="95" cy="185" r="22" fill="var(--primary)"/>
+            <text x="95" y="225" text-anchor="middle" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">SOL</text>
+
+            <!-- Earth Orbit Arc -->
+            <path id="earth-orbit-arc" d="M 335 235 A 255 255 0 0 0 365 110" fill="none" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <text x="415" y="102" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="10">AVANÇO DA TERRA (~27°)</text>
+
+            <!-- Sun-Earth Alignment Line -->
+            <line id="sun-earth-line" x1="95" y1="185" x2="345" y2="185" stroke="var(--primary)" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.7"/>
+            <!-- Sidereal 0° reference line from Earth -->
+            <line id="sidereal-ref-line" x1="345" y1="185" x2="255" y2="185" stroke="var(--tertiary)" stroke-width="1.2" stroke-dasharray="2 3" opacity="0.6"/>
+
+            <!-- Moon Orbit Circle around Earth -->
+            <circle id="moon-orbit-ring" cx="345" cy="185" r="76" fill="none" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <!-- Extra 2.2 day arc -->
+            <path id="delta-arc" d="" fill="none" stroke="var(--data-3)" stroke-width="3" opacity="0.85"/>
+
+            <!-- Earth -->
+            <circle id="earth-node" cx="345" cy="185" r="14" fill="var(--tertiary)"/>
+            <circle id="earth-core" cx="345" cy="185" r="7" fill="var(--background)" opacity="0.35"/>
+            <text id="earth-label" x="345" y="212" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">TERRA</text>
+
+            <!-- Moon -->
+            <circle id="moon-node" cx="269" cy="185" r="9" fill="var(--on-surface)" stroke="var(--primary)" stroke-width="1.5"/>
+            <text id="moon-label" x="269" y="168" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">LUA</text>
+
+            <!-- Status readout in SVG -->
+            <text id="svg-phase-status" x="24" y="292" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="11">Dia 0,0 · Conjunção (Lua Nova oculta)</text>
+          </svg>
+
+          <div class="slider-controls">
+            <div class="control-row">
+              <div class="field-group">
+                <label class="field-label" for="orbital-slider">Controle do Ciclo Orbital (0,0 a 29,5 dias)</label>
+                <input class="range-input" type="range" id="orbital-slider" min="0" max="29.5" step="0.1" value="6.0" oninput="syncOrbitalFromSlider(this.value)">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="orbital-number">Dia Orbital</label>
+                <input class="text-input" type="number" id="orbital-number" min="0" max="29.5" step="0.1" value="6.0" oninput="syncOrbitalFromNumber(this.value)">
+              </div>
+              <button type="button" class="btn btn-primary" id="btn-orbital-play" onclick="toggleOrbitalPlay()">Simular</button>
+            </div>
+
+            <div class="preset-row" aria-label="Marcos orbitais rápidos">
+              <button type="button" class="btn btn-sm" onclick="setOrbitalDay(0)">0,0d · Conjunção (08/12)</button>
+              <button type="button" class="btn btn-sm" onclick="setOrbitalDay(2.0)">2,0d · Periélio (2 dias)</button>
+              <button type="button" class="btn btn-sm" onclick="setOrbitalDay(3.0)">3,0d · Apélio / Visível (09/12)</button>
+              <button type="button" class="btn btn-sm" onclick="setOrbitalDay(27.3)">27,3d · Fim Sideral</button>
+              <button type="button" class="btn btn-sm" onclick="setOrbitalDay(29.5)">29,5d · Fim Sinódico (+2,2d)</button>
+            </div>
+          </div>
+
+          <div class="orbital-readout">
+            <div class="telemetry-kv">
+              <span class="kv-label">Ângulo Sideral</span>
+              <span class="kv-value" id="orb-sidereal-deg">79,1°</span>
+            </div>
+            <div class="telemetry-kv">
+              <span class="kv-label">Avanço da Terra</span>
+              <span class="kv-value" id="orb-earth-deg">5,5°</span>
+            </div>
+            <div class="telemetry-kv">
+              <span class="kv-label">Diferença Sinódica</span>
+              <span class="kv-value" id="orb-delta-days">+0,0d / 2,2d</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart Panel -->
+        <div>
+          <div class="chart-tabs" role="group" aria-label="Alternar gráfico astronômico">
+            <button type="button" class="btn btn-sm is-selected" id="tab-chart-cycles" onclick="switchAstroChart('cycles')">Comparação: 29,5d vs 27,3d vs 2,2d</button>
+            <button type="button" class="btn btn-sm" id="tab-chart-illum" onclick="switchAstroChart('illum')">Curva Lunar (29 Dias de Tebeth)</button>
+          </div>
+          <div class="observation-well">
+            <div class="chart-box">
+              <canvas id="astro-chart-canvas"></canvas>
+            </div>
+          </div>
+          <div class="delta-callout">
+            <span class="coord-label">Por que existe a diferença de 2,2 dias?</span>
+            <p>
+              A Lua completa uma volta de 360° em torno da Terra em relação às estrelas fixas em <strong>27,3 dias</strong> (mês sideral). Como a Terra avança aproximadamente 27° em sua órbita solar nesse mesmo período, a Lua precisa percorrer mais <strong>2,2 dias adicionais</strong> para recuperar o alinhamento Sol–Terra–Lua, fechando o mês sinódico de <strong>29,5 dias</strong> (que o calendário civil de Tebeth fixa em <strong>29 dias inteiros</strong>).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step-by-Step Algorithm Section (Gilead & Babylonian Talmud) -->
+    <section class="panel" aria-labelledby="algo-title">
+      <div class="section-head">
+        <div>
+          <p class="coord-label">Fig. 03 · Algoritmo Passo a Passo (2.000 Anos)</p>
+          <h2 class="section-title" id="algo-title">Como o Modelo Gilead &amp; Talmud Babilônico Define Tebeth</h2>
+          <p class="section-sub">Selecione cada etapa do protocolo para acompanhar da Lua Nova em 08/12 ao Dia 29 em 06/01/2027.</p>
+        </div>
+        <span class="badge badge-brass">Rosh Hashanah 20b · 24a · 25a</span>
+      </div>
+
+      <div class="algo-layout">
+        <div class="step-list" id="algo-step-list">
+          <button type="button" class="step-btn is-active" data-algo-step="1" onclick="selectAlgoStep(1)">
+            <span class="step-num">01</span>
+            <div>
+              <h3 class="step-head">Entrada da Lua Nova em 08/12/2026</h3>
+              <div class="step-meta">Conjunção astronômica · Face iluminada oculta</div>
+            </div>
+          </button>
+          <button type="button" class="step-btn" data-algo-step="2" onclick="selectAlgoStep(2)">
+            <span class="step-num">02</span>
+            <div>
+              <h3 class="step-head">Periélio (2 dias) e Apélio no 3º Dia Visível</h3>
+              <div class="step-meta">Transição orbital até o surgimento do crescente</div>
+            </div>
+          </button>
+          <button type="button" class="step-btn" data-algo-step="3" onclick="selectAlgoStep(3)">
+            <span class="step-num">03</span>
+            <div>
+              <h3 class="step-head">1º Dia Estabelecido em 09/12 (Yom Rishon)</h3>
+              <div class="step-meta">Kiddush HaChodesh · Início da semana ordinal</div>
+            </div>
+          </button>
+          <button type="button" class="step-btn" data-algo-step="4" onclick="selectAlgoStep(4)">
+            <span class="step-num">04</span>
+            <div>
+              <h3 class="step-head">Os 4 Shabbats: Dias 7, 14, 21 e 28</h3>
+              <div class="step-meta">15/12, 22/12, 29/12 e 05/01/2027</div>
+            </div>
+          </button>
+          <button type="button" class="step-btn" data-algo-step="5" onclick="selectAlgoStep(5)">
+            <span class="step-num">05</span>
+            <div>
+              <h3 class="step-head">Contagem de 29 Dias até 06/01/2027</h3>
+              <div class="step-meta">Dia 29 de fechamento · Próxima Lua Nova</div>
+            </div>
+          </button>
+        </div>
+
+        <div class="algo-detail">
+          <div class="observation-well">
+            <svg class="algo-diagram-svg" id="algo-diagram-svg" viewBox="0 0 560 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Timeline base -->
+              <line x1="36" y1="95" x2="524" y2="95" stroke="var(--outline)" stroke-width="2"/>
+              <!-- Step nodes -->
+              <g id="algo-nodes-group"></g>
+            </svg>
+          </div>
+          <div class="inspector-rule" id="algo-detail-card">
+            <h3 id="algo-detail-title">Etapa 01 · Entrada da Lua Nova em 08/12/2026</h3>
+            <p id="algo-detail-body"></p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+            <button type="button" class="btn btn-sm btn-primary" id="algo-sync-btn" onclick="syncAlgoToCalendar()">Inspecionar no Calendário</button>
+            <span class="mono-label" id="algo-source-ref">Referência: Talmud Babilônico, Rosh Hashanah 20b</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full 29-Day Registry Table -->
+    <section class="panel" aria-labelledby="table-title">
+      <div class="section-head">
+        <div>
+          <p class="coord-label">Fig. 04 · Registro Cronológico</p>
+          <h2 class="section-title" id="table-title">Tabela Completa dos 29 Dias de Tebeth (09/12/2026 – 06/01/2027)</h2>
+          <p class="section-sub">Busque ou filtre por dia hebraico, mês gregoriano ou marco do algoritmo. Clique em uma linha para inspecionar no painel.</p>
+        </div>
+        <span class="badge" id="table-row-count">Dia 0 + 29 dias exibidos</span>
+      </div>
+
+      <div class="table-controls">
+        <div class="field-group">
+          <label class="field-label" for="table-search">Pesquisar dia, data ou evento</label>
+          <input class="text-input" type="search" id="table-search" placeholder="Ex.: Shabbat, 14/12, Yom Rishon, Apélio..." oninput="renderLedgerTable()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="table-filter">Filtrar por categoria</label>
+          <select class="select-input" id="table-filter" onchange="renderLedgerTable()">
+            <option value="all">Todos os dias (Dia 0 + 29 dias)</option>
+            <option value="shabbat">Somente os 4 Shabbats (7, 14, 21, 28)</option>
+            <option value="december">Somente Dezembro 2026</option>
+            <option value="january">Somente Janeiro 2027</option>
+            <option value="milestones">Somente Marcos Lunares e Orbitais</option>
+          </select>
+        </div>
+        <button type="button" class="btn" onclick="resetTableFilters()">Limpar filtros</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dia de Tebeth</th>
+              <th>Data Gregoriana</th>
+              <th>Dia Hebraico</th>
+              <th>Fase &amp; Iluminação</th>
+              <th>Progresso Sinódico</th>
+              <th>Marco do Algoritmo</th>
+            </tr>
+          </thead>
+          <tbody id="ledger-tbody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Relevant Source Citations -->
+    <section class="panel" aria-labelledby="quotes-title">
+      <div class="section-head">
+        <div>
+          <p class="coord-label">Fig. 05 · Evidências Primárias &amp; Astronômicas</p>
+          <h2 class="section-title" id="quotes-title">Citações Relevantes das Fontes</h2>
+          <p class="section-sub">Fundamentação histórica do Talmud Babilônico e parâmetros orbitais contemporâneos para o ciclo de 29 dias.</p>
+        </div>
+      </div>
+
+      <div class="quotes-grid">
+        <blockquote class="quote-card" style="margin: 0;">
+          <p class="quote-text">“A renovação da Lua (molad) não é inferior a 29 dias e meio, dois terços de hora e 73 partes (chalakim) — equivalente a 29 dias, 12 horas, 44 minutos e 3,3 segundos, diferindo por menos de meio segundo da medição astronômica moderna.”</p>
+          <footer class="quote-source">Talmud Babilônico, Rosh Hashanah 25a (Rabban Gamliel) · Chabad.org &amp; The Lehrhaus</footer>
+        </blockquote>
+        <blockquote class="quote-card" style="margin: 0;">
+          <p class="quote-text">“Durante a conjunção astronômica a face iluminada da Lua não é visível da Terra; após o intervalo de transição orbital, o primeiro crescente torna-se visível no céu vespertino para a santificação do novo mês (Kiddush HaChodesh) e fixação do primeiro dia.”</p>
+          <footer class="quote-source">Talmudology (Rosh Hashanah 20b) &amp; Sefaria (Rosh Hashanah 24a)</footer>
+        </blockquote>
+        <blockquote class="quote-card" style="margin: 0;">
+          <p class="quote-text">“A Lua completa uma órbita em relação às estrelas fixas em 27,3 dias (mês sideral). Como a Terra avança cerca de 27° ao redor do Sol nesse intervalo, a Lua precisa de 2,2 dias adicionais para se realinhar ao Sol, perfazendo o mês sinódico de 29,5 dias.”</p>
+          <footer class="quote-source">Ohio State University Astronomy (Lecture 8) &amp; CycleCalcs (2026)</footer>
+        </blockquote>
+        <blockquote class="quote-card" style="margin: 0;">
+          <p class="quote-text">“Os dias da semana hebraicos são numerados ordinalmente de Yom Rishon (Primeiro Dia) até o sétimo dia (Shabbat). Alinhando a contagem ao 1º dia visível do mês, os quatro Shabbats recaem sistematicamente nos dias 7, 14, 21 e 28, restando 1 dia até completar 29 dias na Lua Nova seguinte.”</p>
+          <footer class="quote-source">Hebrew Podcasts &amp; Síntese do Modelo Lunar Gilead (Ciclo de 29 Dias)</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Q&A Section -->
+    <section class="panel" aria-labelledby="qa-title">
+      <div class="section-head">
+        <div>
+          <p class="coord-label">Fig. 06 · Perguntas &amp; Respostas</p>
+          <h2 class="section-title" id="qa-title">Síntese Analítica do Algoritmo de Tebeth</h2>
+        </div>
+      </div>
+
+      <div class="qa-grid">
+        <article class="qa-card">
+          <h3>Por que Tebeth começa em 09/12 se a Lua Nova entra em 08/12?</h3>
+          <p>Na conjunção de 08/12/2026, a face iluminada volta-se inteiramente para o Sol, tornando a Lua invisível da Terra. O algoritmo aguarda a travessia pós-conjunção — marcada pelos movimentos de periélio (2 dias) e apélio no terceiro dia de emergência visível — para santificar o verdadeiro 1º dia em 09/12/2026 como Yom Rishon.</p>
+        </article>
+        <article class="qa-card">
+          <h3>Por que o mês de Tebeth tem exatamente 29 dias até 06/01/2027?</h3>
+          <p>O ciclo sinódico médio calculado por Rabban Gamliel é de 29,5 dias (29d 12h 44m 3,3s). Para manter dias inteiros na contagem civil e sincronizar o fechamento lunar antes da conjunção seguinte, este ciclo de Tebeth opera estritamente com 29 dias completos, encerrando-se em 06/01/2027 na próxima Lua Nova.</p>
+        </article>
+        <article class="qa-card">
+          <h3>Como os 4 Shabbats caem exatamente nos dias 7, 14, 21 e 28?</h3>
+          <p>Ao iniciar a semana hebraica no primeiro dia estabelecido (09/12 = Dia 1 · Yom Rishon), cada bloco de sete dias culmina em Shabbat: Dia 7 (15/12), Dia 14 (22/12), Dia 21 (29/12) e Dia 28 (05/01/2027). Após o quarto Shabbat, o Dia 29 (06/01/2027) fecha o mês na transição para a próxima Lua Nova.</p>
+        </article>
+        <article class="qa-card">
+          <h3>Qual a relação entre 27,3 dias, 2,2 dias e 29,5 dias?</h3>
+          <p>27,3 dias é o tempo da órbita sideral da Lua (360° em relação às estrelas fixas). Como a Terra também se desloca em torno do Sol durante esse intervalo, o alinhamento lunar das fases (mês sinódico) exige mais 2,2 dias de percurso orbital, totalizando os 29,5 dias que fundamentam o calendário lunar.</p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="sources-footer">
+    <div class="sources-inner">
+      <p class="coord-label">Fontes &amp; Metodologia</p>
+      <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.875rem; max-width: 80ch;">
+        Dados históricos e astronômicos compilados de: Talmud Babilônico (Tratado <em>Rosh Hashanah</em> 20b, 24a e 25a — Sefaria &amp; Talmudology, out. 2021); Jewish Encyclopedia (Períodos Babilônico e Talmúdico); The Lehrhaus (<em>The Jewish Calendar: A Scientific Perspective</em>, jul. 2018); Chabad.org (<em>Molad Times &amp; Lunar Calculation</em>, 2025–2027); Ohio State University Astronomy (<em>Lecture 8: The Phases of the Moon</em>); CycleCalcs (<em>The Synodic Month</em>, 2026); e Hebrew Podcasts (<em>Hebrew Calendar &amp; Rosh Chodesh Overview</em>). Estrutura visual de painel inspirada em sistemas de monitoramento de sinais.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Strict 29-day Tebeth dataset: 08/12/2026 (Day 0 New Moon entry) + Days 1..29 (09/12/2026 to 06/01/2027)
+    var HEBREW_WEEKDAYS = [
+      `Yom Rishon (1º)`,
+      `Yom Sheni (2º)`,
+      `Yom Shlishi (3º)`,
+      `Yom Revi'i (4º)`,
+      `Yom Chamishi (5º)`,
+      `Yom Shishi (6º)`,
+      `Shabbat (7º)`
+    ];
+
+    var TEBETH_DAYS = buildTebethDataset();
+    var selectedDayNum = 6; // Reference metadata date: 14 Dec 2026 = Day 6 of Tebeth
+    var activeCalFilter = `all`;
+    var activeAlgoStep = 1;
+    var activeChartMode = `cycles`;
+    var astroChartInstance = null;
+    var orbitalAnimId = null;
+    var isOrbitalPlaying = false;
+    var currentOrbitalDay = 6.0;
+
+    function buildTebethDataset() {
+      var list = [];
+      // Day 0: Pre-month New Moon entry on 08/12/2026
+      list.push({
+        day: 0,
+        gregShort: `08/12`,
+        gregFull: `08 de dezembro de 2026`,
+        gregMonth: `december`,
+        hebrewDay: `Pré-Mês · Conjunção`,
+        weekdayIdx: -1,
+        isShabbat: false,
+        shabbatNum: 0,
+        isToday: false,
+        isMilestone: true,
+        illumPct: 0,
+        phaseName: `Lua Nova (Conjunção Oculta)`,
+        synodicAge: 0.0,
+        siderealDeg: 0.0,
+        tag: `Lua Nova 08/12`,
+        ruleTitle: `Entrada da Lua Nova (08/12/2026) e Dinâmica Periélio/Apélio`,
+        ruleBody: `Em 08/12/2026 ocorre a entrada da Lua Nova em conjunção astronômica, com a face iluminada oculta da Terra. A partir deste ponto iniciam-se os movimentos orbitais de transição — periélio (2 dias) e apélio no terceiro dia de emergência visível — que preparam o estabelecimento do 1º dia de Tebeth em 09/12.`
+      });
+
+      var startDate = new Date(2026, 11, 9); // 9 Dec 2026
+      var monthNames = [`janeiro`, `fevereiro`, `março`, `abril`, `maio`, `junho`, `julho`, `agosto`, `setembro`, `outubro`, `novembro`, `dezembro`];
+
+      for (var d = 1; d <= 29; d++) {
+        var dt = new Date(startDate.getTime());
+        dt.setDate(startDate.getDate() + (d - 1));
+        var dd = String(dt.getDate()).padStart(2, `0`);
+        var mm = String(dt.getMonth() + 1).padStart(2, `0`);
+        var yyyy = dt.getFullYear();
+        var gregShort = `${dd}/${mm}`;
+        var gregFull = `${dt.getDate()} de ${monthNames[dt.getMonth()]} de ${yyyy}`;
+        var gregMonth = dt.getMonth() === 11 ? `december` : `january`;
+
+        var weekdayIdx = (d - 1) % 7;
+        var hebrewDay = HEBREW_WEEKDAYS[weekdayIdx];
+        var isShabbat = weekdayIdx === 6;
+        var shabbatNum = isShabbat ? d / 7 : 0;
+        var isToday = d === 6; // 14/12/2026
+        var isClosing = d === 29; // 06/01/2027
+        var isMilestone = isShabbat || d === 1 || d === 2 || d === 3 || d === 15 || d === 27 || d === 29 || isToday;
+
+        // Synodic illumination approximation over 29.5 days
+        var synodicAge = Math.min(29.5, Number((d * (29.5 / 29)).toFixed(1)));
+        var phaseAngle = (d / 29.5) * 2 * Math.PI;
+        var illumPct = Math.round(((1 - Math.cos(phaseAngle)) / 2) * 100);
+        var siderealDeg = Number((((d % 27.3) / 27.3) * 360).toFixed(1));
+
+        var phaseName = `Crescente`;
+        if (d === 1) phaseName = `Primeiro Crescente Visível`;
+        else if (d >= 6 && d <= 8) phaseName = `Quarto Crescente`;
+        else if (d >= 9 && d <= 13) phaseName = `Gibosa Crescente`;
+        else if (d === 14 || d === 15) phaseName = `Lua Cheia`;
+        else if (d >= 16 && d <= 20) phaseName = `Gibosa Minguante`;
+        else if (d >= 21 && d <= 23) phaseName = `Quarto Minguante`;
+        else if (d >= 24 && d <= 28) phaseName = `Minguante Final`;
+        else if (d === 29) phaseName = `Próxima Lua Nova (Fechamento)`;
+
+        var tag = `${hebrewDay.split(` `)[0]} ${hebrewDay.split(` `)[1]}`;
+        if (d === 1) tag = `Dia 1 · Yom Rishon`;
+        else if (isToday) tag = `Hoje · Véspera Shabbat`;
+        else if (isShabbat) tag = `Shabbat ${[`I`, `II`, `III`, `IV`][shabbatNum - 1]}`;
+        else if (d === 29) tag = `Dia 29 · Lua Nova`;
+
+        var ruleTitle = `Contagem Ordinal de Tebeth (Dia ${d} de 29)`;
+        var ruleBody = `Dia ${d} do ciclo estrito de 29 dias de Tebeth, correspondendo a ${hebrewDay}.`;
+
+        if (d === 1) {
+          ruleTitle = `Estabelecimento do 1º Dia (09/12/2026 · Yom Rishon)`;
+          ruleBody = `Após a entrada da Lua Nova em 08/12 e a janela orbital de periélio (2 dias) e apélio no terceiro dia visível, estabelece-se 09/12/2026 como o verdadeiro 1º dia de Tebeth (Rosh Chodesh), iniciando a semana ordinal com Yom Rishon.`;
+        } else if (d === 2) {
+          ruleTitle = `Dinâmica de Periélio (2 Dias) na Trajetória Inicial`;
+          ruleBody = `Segundo dia de Tebeth (${gregShort}). Na explicação orbital do modelo, o deslocamento acelerado próximo ao periélio (2 dias) compõe o ritmo da janela pós-conjunção antes da estabilização crescente.`;
+        } else if (d === 3) {
+          ruleTitle = `Referência de Apélio no Terceiro Dia Visível`;
+          ruleBody = `Terceiro dia da contagem (${gregShort}). No terceiro dia de observação consolidada (apélio), o arco crescente consolida-se no céu vespertino, confirmando a contagem iniciada em Yom Rishon.`;
+        } else if (isToday) {
+          ruleTitle = `Referência Atual (14/12/2026) · Véspera do 1º Shabbat`;
+          ruleBody = `Yom Shishi (6º dia da semana hebraica). A Lua atinge cerca de ${illumPct}% de iluminação em quarto crescente, preparando a entrada do 1º Shabbat no Dia 7 (15/12/2026).`;
+        } else if (isShabbat) {
+          var roman = [`I`, `II`, `III`, `IV`][shabbatNum - 1];
+          ruleTitle = `${shabbatNum}º Shabbat de Tebeth (Dia ${d} · ${gregShort})`;
+          ruleBody = `No modelo Gilead e na contagem ordinal a partir de Yom Rishon (09/12), os quatro Shabbats do mês recaem sistematicamente nos dias 7, 14, 21 e 28. Este é o Shabbat ${roman} do ciclo de 29 dias.`;
+        } else if (d === 27) {
+          ruleTitle = `Marco Sideral (27,3 Dias) vs. Ciclo Sinódico`;
+          ruleBody = `Ao redor de 27,3 dias, a Lua completa uma volta sideral de 360° em relação às estrelas fixas. Ainda restam cerca de 2,2 dias de diferença sinódica para o realinhamento solar completo.`;
+        } else if (d === 29) {
+          ruleTitle = `Fechamento Estrito de 29 Dias · Próxima Lua Nova (06/01/2027)`;
+          ruleBody = `Dia final do mês de Tebeth. Após o 4º Shabbat no Dia 28 (05/01/2027), este 29º dia completa o ciclo exato de 29 dias na chegada da próxima Lua Nova em 06/01/2027.`;
+        }
+
+        list.push({
+          day: d,
+          gregShort: gregShort,
+          gregFull: gregFull,
+          gregMonth: gregMonth,
+          hebrewDay: hebrewDay,
+          weekdayIdx: weekdayIdx,
+          isShabbat: isShabbat,
+          shabbatNum: shabbatNum,
+          isToday: isToday,
+          isClosing: isClosing,
+          isMilestone: isMilestone,
+          illumPct: illumPct,
+          phaseName: phaseName,
+          synodicAge: synodicAge,
+          siderealDeg: siderealDeg,
+          tag: tag,
+          ruleTitle: ruleTitle,
+          ruleBody: ruleBody
+        });
+      }
+      return list;
+    }
+
+    // Build crisp SVG moon disk for any day 0..29
+    function buildMoonSvg(dayNum, sizePx) {
+      var r = 14;
+      var cx = 18;
+      var cy = 18;
+      if (dayNum === 0 || dayNum === 29) {
+        return `<svg width="${sizePx}" height="${sizePx}" viewBox="0 0 36 36" aria-hidden="true">
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="1.4" stroke-dasharray="2.5 2"/>
+          <circle cx="${cx}" cy="${cy}" r="2.2" fill="var(--tertiary)"/>
+        </svg>`;
+      }
+      var frac = dayNum / 29.0; // 0 -> 1
+      var isWaxing = frac <= 0.5;
+      // Compute ellipse rx for terminator
+      var cosVal = Math.cos(frac * 2 * Math.PI);
+      var rx = Math.max(0.5, Math.abs(cosVal) * r);
+      var litColor = dayNum % 7 === 0 ? `var(--primary)` : `var(--on-surface)`;
+      var darkColor = `var(--background)`;
+
+      // Half-disk + elliptical terminator path
+      var sweepOuter = isWaxing ? 1 : 0;
+      var sweepInner = (frac < 0.25 || frac > 0.75) ? (isWaxing ? 0 : 1) : (isWaxing ? 1 : 0);
+      var pathD = `M ${cx} ${cy - r} A ${r} ${r} 0 0 ${sweepOuter} ${cx} ${cy + r} A ${rx.toFixed(2)} ${r} 0 0 ${sweepInner} ${cx} ${cy - r} Z`;
+
+      if (dayNum === 14 || dayNum === 15) {
+        return `<svg width="${sizePx}" height="${sizePx}" viewBox="0 0 36 36" aria-hidden="true">
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="${litColor}" stroke="var(--outline)" stroke-width="1"/>
+        </svg>`;
+      }
+
+      return `<svg width="${sizePx}" height="${sizePx}" viewBox="0 0 36 36" aria-hidden="true">
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="${darkColor}" stroke="var(--outline)" stroke-width="1"/>
+        <path d="${pathD}" fill="${litColor}"/>
+      </svg>`;
+    }
+
+    function renderCalendarGrid() {
+      var grid = document.getElementById(`tebeth-calendar-grid`);
+      if (!grid) return;
+
+      var html = ``;
+      var visibleCount = 0;
+
+      for (var i = 1; i < TEBETH_DAYS.length; i++) {
+        var item = TEBETH_DAYS[i];
+        var matchesFilter = true;
+        if (activeCalFilter === `shabbat`) {
+          matchesFilter = item.isShabbat;
+        } else if (activeCalFilter === `milestones`) {
+          matchesFilter = item.isMilestone;
+        }
+        if (matchesFilter) visibleCount++;
+
+        var classes = [`day-cell`];
+        if (item.isShabbat) classes.push(`is-shabbat`);
+        if (item.isToday) classes.push(`is-today`);
+        if (item.isClosing) classes.push(`is-closing`);
+        if (item.day === selectedDayNum) classes.push(`is-selected`);
+        if (!matchesFilter) classes.push(`is-dimmed`);
+
+        var dayLabel = String(item.day).padStart(2, `0`);
+        html += `<button type="button" class="${classes.join(` `)}" onclick="selectDay(${item.day})" aria-label="Dia ${item.day} de Tebeth, ${item.gregFull}, ${item.hebrewDay}">
+          <div class="day-top">
+            <span class="day-num">${dayLabel}</span>
+            <span class="day-greg">${item.gregShort}</span>
+          </div>
+          <div class="day-mid">
+            ${buildMoonSvg(item.day, 26)}
+            <span class="day-greg">${item.illumPct}%</span>
+          </div>
+          <div class="day-tag">${item.tag}</div>
+        </button>`;
+      }
+
+      // Closing note occupying the remaining 6 cells of Week 5 to reinforce the strict 29-day boundary
+      html += `<div class="calendar-end-note">
+        <span>Ciclo de Tebeth encerrado estritamente no <strong>Dia 29 (06/01/2027)</strong> — próxima Lua Nova.</span>
+        <span class="badge">Total: 29 Dias · 4 Shabbats</span>
+      </div>`;
+
+      grid.innerHTML = html;
+
+      var preMonthBtn = document.getElementById(`premonth-day-0`);
+      if (preMonthBtn) {
+        if (selectedDayNum === 0) preMonthBtn.classList.add(`is-selected`);
+        else preMonthBtn.classList.remove(`is-selected`);
+      }
+
+      var badgeEl = document.getElementById(`calendar-count-badge`);
+      if (badgeEl) {
+        badgeEl.textContent = activeCalFilter === `all` ? `29 dias ativos` : `${visibleCount} dias destacados`;
+      }
+    }
+
+    function setCalendarFilter(filterMode) {
+      activeCalFilter = filterMode;
+      var buttons = document.querySelectorAll(`[data-cal-filter]`);
+      for (var i = 0; i < buttons.length; i++) {
+        var btn = buttons[i];
+        if (btn.getAttribute(`data-cal-filter`) === filterMode) {
+          btn.classList.add(`is-selected`);
+        } else {
+          btn.classList.remove(`is-selected`);
+        }
+      }
+      var statusEl = document.getElementById(`filter-status-label`);
+      if (statusEl) {
+        if (filterMode === `all`) statusEl.textContent = `Exibindo ciclo completo de Tebeth (29 dias)`;
+        else if (filterMode === `shabbat`) statusEl.textContent = `Destacando os 4 Shabbats: Dias 7, 14, 21 e 28`;
+        else statusEl.textContent = `Destacando marcos lunares e referências orbitais`;
+      }
+      renderCalendarGrid();
+    }
+
+    function selectDay(dayNum) {
+      if (dayNum < 0) dayNum = 0;
+      if (dayNum > 29) dayNum = 29;
+      selectedDayNum = dayNum;
+
+      renderCalendarGrid();
+      updateInspector();
+      updateTickerHighlight();
+      renderLedgerTable();
+
+      // Sync orbital simulator smoothly when clicking a day
+      var targetOrbital = dayNum === 0 ? 0.0 : Number((dayNum * (29.5 / 29)).toFixed(1));
+      setOrbitalDay(targetOrbital, true);
+    }
+
+    function stepSelectedDay(delta) {
+      var next = selectedDayNum + delta;
+      if (next < 0) next = 0;
+      if (next > 29) next = 29;
+      selectDay(next);
+    }
+
+    function jumpToMilestone(dayNum) {
+      selectDay(dayNum);
+      var gridEl = document.getElementById(`tebeth-calendar-grid`);
+      if (gridEl) {
+        gridEl.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      }
+    }
+
+    function updateTickerHighlight() {
+      var tickerBtns = document.querySelectorAll(`[data-select-day]`);
+      for (var i = 0; i < tickerBtns.length; i++) {
+        var btn = tickerBtns[i];
+        if (Number(btn.getAttribute(`data-select-day`)) === selectedDayNum) {
+          btn.classList.add(`is-active`);
+        } else {
+          btn.classList.remove(`is-active`);
+        }
+      }
+    }
+
+    function updateInspector() {
+      var item = TEBETH_DAYS[selectedDayNum];
+      if (!item) return;
+
+      var moonBox = document.getElementById(`inspector-moon-svg`);
+      var badgeEl = document.getElementById(`inspector-badge`);
+      var titleEl = document.getElementById(`inspector-title`);
+      var gregEl = document.getElementById(`inspector-greg`);
+      var hebrewEl = document.getElementById(`kv-hebrew`);
+      var illumEl = document.getElementById(`kv-illum`);
+      var synodicEl = document.getElementById(`kv-synodic`);
+      var siderealEl = document.getElementById(`kv-sidereal`);
+      var ruleTitleEl = document.getElementById(`inspector-rule-title`);
+      var ruleBodyEl = document.getElementById(`inspector-rule-body`);
+      var countdownEl = document.getElementById(`inspector-countdown`);
+      var prevBtn = document.getElementById(`btn-prev-day`);
+      var nextBtn = document.getElementById(`btn-next-day`);
+
+      if (moonBox) moonBox.innerHTML = buildMoonSvg(item.day, 84);
+      if (badgeEl) {
+        badgeEl.textContent = item.day === 0 ? `Pré-Mês · Conjunção` : `Dia ${item.day} de 29`;
+        badgeEl.className = item.isShabbat ? `badge badge-brass` : (item.isToday ? `badge badge-mint` : `badge`);
+      }
+      if (titleEl) titleEl.textContent = item.day === 0 ? `Lua Nova (Pré-Tebeth)` : `${item.day} de Tebeth`;
+      if (gregEl) gregEl.textContent = `${item.gregFull} · ${item.hebrewDay}`;
+      if (hebrewEl) hebrewEl.textContent = item.hebrewDay;
+      if (illumEl) illumEl.textContent = `${item.illumPct}% (${item.phaseName})`;
+      if (synodicEl) synodicEl.textContent = `Dia ${item.synodicAge.toFixed(1).replace(`.`, `,`)} / 29,5`;
+      if (siderealEl) siderealEl.textContent = `${String(item.siderealDeg).replace(`.`, `,`)}° / 360°`;
+      if (ruleTitleEl) ruleTitleEl.textContent = item.ruleTitle;
+      if (ruleBodyEl) ruleBodyEl.textContent = item.ruleBody;
+
+      if (countdownEl) {
+        if (item.day === 0) {
+          countdownEl.textContent = `Falta 1 dia para o estabelecimento de 1 de Tebeth (09/12/2026 · Yom Rishon).`;
+        } else if (item.day < 29) {
+          var remaining = 29 - item.day;
+          countdownEl.textContent = `Faltam ${remaining} ${remaining === 1 ? `dia` : `dias`} até o fechamento de 29 dias em 06/01/2027 (próxima Lua Nova).`;
+        } else {
+          countdownEl.textContent = `Ciclo estrito de 29 dias concluído em 06/01/2027 na chegada da próxima Lua Nova.`;
+        }
+      }
+
+      if (prevBtn) prevBtn.disabled = selectedDayNum <= 0;
+      if (nextBtn) nextBtn.disabled = selectedDayNum >= 29;
+    }
+
+    // Orbital Simulator Logic (27.3d sidereal vs 29.5d synodic vs +2.2d difference)
+    function syncOrbitalFromSlider(val) {
+      var numInput = document.getElementById(`orbital-number`);
+      if (numInput) numInput.value = val;
+      setOrbitalDay(parseFloat(val), true);
+    }
+
+    function syncOrbitalFromNumber(val) {
+      var parsed = parseFloat(val);
+      if (isNaN(parsed)) parsed = 0;
+      if (parsed < 0) parsed = 0;
+      if (parsed > 29.5) parsed = 29.5;
+      var slider = document.getElementById(`orbital-slider`);
+      if (slider) slider.value = parsed;
+      setOrbitalDay(parsed, true);
+    }
+
+    function setOrbitalDay(dayVal, skipInputSync) {
+      if (isNaN(dayVal)) dayVal = 0;
+      if (dayVal < 0) dayVal = 0;
+      if (dayVal > 29.5) dayVal = 29.5;
+      currentOrbitalDay = dayVal;
+
+      if (!skipInputSync) {
+        var slider = document.getElementById(`orbital-slider`);
+        var numInput = document.getElementById(`orbital-number`);
+        if (slider) slider.value = dayVal.toFixed(1);
+        if (numInput) numInput.value = dayVal.toFixed(1);
+      }
+
+      updateOrbitalSvg(dayVal);
+    }
+
+    function updateOrbitalSvg(dayVal) {
+      var sunX = 95;
+      var sunY = 185;
+      var earthOrbitR = 250;
+      // Earth starts at angle 0 (right of sun: x=345, y=185) and moves ~27 deg counterclockwise over 29.5 days
+      var earthAngleDeg = -(dayVal / 29.5) * 27.0;
+      var earthRad = (earthAngleDeg * Math.PI) / 180;
+      var earthX = sunX + earthOrbitR * Math.cos(earthRad);
+      var earthY = sunY + earthOrbitR * Math.sin(earthRad);
+
+      // Moon sidereal angle: 360 deg per 27.3 days, starting at 180 deg (pointing toward Sun at day 0)
+      var siderealProg = (dayVal / 27.3) * 360;
+      var moonAngleDeg = 180 - siderealProg;
+      var moonRad = (moonAngleDeg * Math.PI) / 180;
+      var moonR = 72;
+      var moonX = earthX + moonR * Math.cos(moonRad);
+      var moonY = earthY + moonR * Math.sin(moonRad);
+
+      var earthNode = document.getElementById(`earth-node`);
+      var earthCore = document.getElementById(`earth-core`);
+      var earthLabel = document.getElementById(`earth-label`);
+      var moonRing = document.getElementById(`moon-orbit-ring`);
+      var sunEarthLine = document.getElementById(`sun-earth-line`);
+      var siderealLine = document.getElementById(`sidereal-ref-line`);
+      var moonNode = document.getElementById(`moon-node`);
+      var moonLabel = document.getElementById(`moon-label`);
+      var deltaArc = document.getElementById(`delta-arc`);
+      var statusText = document.getElementById(`svg-phase-status`);
+
+      if (earthNode) {
+        earthNode.setAttribute(`cx`, earthX.toFixed(1));
+        earthNode.setAttribute(`cy`, earthY.toFixed(1));
+      }
+      if (earthCore) {
+        earthCore.setAttribute(`cx`, earthX.toFixed(1));
+        earthCore.setAttribute(`cy`, earthY.toFixed(1));
+      }
+      if (earthLabel) {
+        earthLabel.setAttribute(`x`, earthX.toFixed(1));
+        earthLabel.setAttribute(`y`, (earthY + 26).toFixed(1));
+      }
+      if (moonRing) {
+        moonRing.setAttribute(`cx`, earthX.toFixed(1));
+        moonRing.setAttribute(`cy`, earthY.toFixed(1));
+      }
+      if (sunEarthLine) {
+        sunEarthLine.setAttribute(`x2`, earthX.toFixed(1));
+        sunEarthLine.setAttribute(`y2`, earthY.toFixed(1));
+      }
+      if (siderealLine) {
+        siderealLine.setAttribute(`x1`, earthX.toFixed(1));
+        siderealLine.setAttribute(`y1`, earthY.toFixed(1));
+        siderealLine.setAttribute(`x2`, (earthX - moonR).toFixed(1));
+        siderealLine.setAttribute(`y2`, earthY.toFixed(1));
+      }
+      if (moonNode) {
+        moonNode.setAttribute(`cx`, moonX.toFixed(1));
+        moonNode.setAttribute(`cy`, moonY.toFixed(1));
+      }
+      if (moonLabel) {
+        moonLabel.setAttribute(`x`, moonX.toFixed(1));
+        moonLabel.setAttribute(`y`, (moonY - 14).toFixed(1));
+      }
+
+      // Highlight the 2.2-day extra arc between 27.3 and 29.5
+      if (deltaArc) {
+        if (dayVal > 27.3) {
+          var startX = earthX - moonR;
+          var startY = earthY;
+          deltaArc.setAttribute(`d`, `M ${startX.toFixed(1)} ${startY.toFixed(1)} A ${moonR} ${moonR} 0 0 0 ${moonX.toFixed(1)} ${moonY.toFixed(1)}`);
+        } else {
+          deltaArc.setAttribute(`d`, ``);
+        }
+      }
+
+      var degEl = document.getElementById(`orb-sidereal-deg`);
+      var earthDegEl = document.getElementById(`orb-earth-deg`);
+      var deltaEl = document.getElementById(`orb-delta-days`);
+
+      if (degEl) degEl.textContent = `${siderealProg.toFixed(1).replace(`.`, `,`)}°`;
+      if (earthDegEl) earthDegEl.textContent = `${Math.abs(earthAngleDeg).toFixed(1).replace(`.`, `,`)}°`;
+
+      var extraDays = dayVal > 27.3 ? (dayVal - 27.3) : 0;
+      if (deltaEl) deltaEl.textContent = `+${extraDays.toFixed(1).replace(`.`, `,`)}d / 2,2d`;
+
+      if (statusText) {
+        if (dayVal < 0.5) {
+          statusText.textContent = `Dia ${dayVal.toFixed(1).replace(`.`, `,`)} · Entrada da Lua Nova (08/12) em conjunção oculta`;
+        } else if (dayVal >= 1.5 && dayVal <= 2.4) {
+          statusText.textContent = `Dia ${dayVal.toFixed(1).replace(`.`, `,`)} · Travessia de Periélio (2 dias) pós-conjunção`;
+        } else if (dayVal > 2.4 && dayVal <= 3.5) {
+          statusText.textContent = `Dia ${dayVal.toFixed(1).replace(`.`, `,`)} · Apélio no 3º dia: crescente visível (09/12 · Dia 1)`;
+        } else if (dayVal >= 27.0 && dayVal <= 27.6) {
+          statusText.textContent = `Dia ${dayVal.toFixed(1).replace(`.`, `,`)} · 360° Sideral completo (restam +2,2 dias para o Sol)`;
+        } else if (dayVal > 27.6) {
+          statusText.textContent = `Dia ${dayVal.toFixed(1).replace(`.`, `,`)} · Diferença sinódica (+2,2d) até nova conjunção (29,5d)`;
+        } else {
+          statusText.textContent = `Dia ${dayVal.toFixed(1).replace(`.`, `,`)} · Percurso orbital no mês de Tebeth`;
+        }
+      }
+    }
+
+    function toggleOrbitalPlay() {
+      var btn = document.getElementById(`btn-orbital-play`);
+      if (isOrbitalPlaying) {
+        isOrbitalPlaying = false;
+        cancelAnimationFrame(orbitalAnimId);
+        if (btn) btn.textContent = `Simular`;
+        return;
+      }
+      isOrbitalPlaying = true;
+      if (btn) btn.textContent = `Pausar`;
+      var lastTime = performance.now();
+
+      function animateOrbit(now) {
+        if (!isOrbitalPlaying) return;
+        var dt = (now - lastTime) / 1000;
+        lastTime = now;
+        var nextDay = currentOrbitalDay + dt * 3.2;
+        if (nextDay > 29.5) nextDay = 0.0;
+        setOrbitalDay(nextDay, false);
+        orbitalAnimId = requestAnimationFrame(animateOrbit);
+      }
+      cancelAnimationFrame(orbitalAnimId);
+      orbitalAnimId = requestAnimationFrame(animateOrbit);
+    }
+
+    // Chart.js Astronomical Chart
+    function getThemeToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function switchAstroChart(mode) {
+      activeChartMode = mode;
+      var btnCycles = document.getElementById(`tab-chart-cycles`);
+      var btnIllum = document.getElementById(`tab-chart-illum`);
+      if (btnCycles) btnCycles.classList.toggle(`is-selected`, mode === `cycles`);
+      if (btnIllum) btnIllum.classList.toggle(`is-selected`, mode === `illum`);
+      renderAstroChart();
+    }
+
+    function renderAstroChart() {
+      var canvas = document.getElementById(`astro-chart-canvas`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      if (astroChartInstance) {
+        astroChartInstance.destroy();
+        astroChartInstance = null;
+      }
+
+      var primary = getThemeToken(`--data-1`);
+      var sky = getThemeToken(`--data-2`);
+      var mint = getThemeToken(`--data-3`);
+      var coral = getThemeToken(`--data-4`);
+      var textCol = getThemeToken(`--on-surface-variant`);
+      var gridCol = getThemeToken(`--outline-variant`);
+
+      if (activeChartMode === `cycles`) {
+        astroChartInstance = new Chart(canvas, {
+          type: `bar`,
+          data: {
+            labels: [
+              `Mês Sinódico (Fases)`,
+              `Calendário de Tebeth`,
+              `Ciclo Sideral (Estrelas)`,
+              `Diferença Sinódica`
+            ],
+            datasets: [{
+              label: `Duração em dias`,
+              data: [29.5, 29.0, 27.3, 2.2],
+              backgroundColor: [primary, mint, sky, coral],
+              borderRadius: 4,
+              barThickness: 28
+            }]
+          },
+          options: {
+            indexAxis: `y`,
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: function(ctx) {
+                    return ` ${String(ctx.parsed.x).replace(`.`, `,`)} dias`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                min: 0,
+                max: 29.5,
+                grid: { color: gridCol },
+                ticks: {
+                  color: textCol,
+                  font: { family: `JetBrains Mono, monospace`, size: 11 }
+                },
+                title: {
+                  display: true,
+                  text: `Duração (dias)`,
+                  color: textCol,
+                  font: { family: `JetBrains Mono, monospace`, size: 11 }
+                }
+              },
+              y: {
+                grid: { display: false },
+                ticks: {
+                  color: textCol,
+                  font: { family: `JetBrains Mono, monospace`, size: 11 }
+                }
+              }
+            }
+          }
+        });
+      } else {
+        var labels = TEBETH_DAYS.map(function(d) {
+          return d.day === 0 ? `08/12` : `D${d.day}`;
+        });
+        var values = TEBETH_DAYS.map(function(d) {
+          return d.illumPct;
+        });
+        var pointRadii = TEBETH_DAYS.map(function(d) {
+          return (d.isShabbat || d.day === 0 || d.day === 1 || d.day === 29) ? 5 : 2;
+        });
+        var pointColors = TEBETH_DAYS.map(function(d) {
+          if (d.isShabbat) return primary;
+          if (d.day === 0 || d.day === 1 || d.day === 29) return sky;
+          return mint;
+        });
+
+        astroChartInstance = new Chart(canvas, {
+          type: `line`,
+          data: {
+            labels: labels,
+            datasets: [{
+              label: `Iluminação Lunar (%)`,
+              data: values,
+              borderColor: sky,
+              backgroundColor: getThemeToken(`--sky-tint`),
+              fill: true,
+              tension: 0.35,
+              borderWidth: 2,
+              pointRadius: pointRadii,
+              pointBackgroundColor: pointColors,
+              pointBorderColor: pointColors
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  title: function(items) {
+                    var idx = items[0].dataIndex;
+                    var d = TEBETH_DAYS[idx];
+                    return d.day === 0 ? `08/12 · Lua Nova (Conjunção)` : `Dia ${d.day} de Tebeth (${d.gregShort}) · ${d.hebrewDay}`;
+                  },
+                  label: function(ctx) {
+                    return ` Iluminação: ${ctx.parsed.y}%`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { color: gridCol },
+                ticks: {
+                  color: textCol,
+                  maxRotation: 0,
+                  autoSkip: true,
+                  maxTicksLimit: 10,
+                  font: { family: `JetBrains Mono, monospace`, size: 10 }
+                }
+              },
+              y: {
+                min: 0,
+                max: 100,
+                grid: { color: gridCol },
+                ticks: {
+                  color: textCol,
+                  callback: function(v) { return v + `%`; },
+                  font: { family: `JetBrains Mono, monospace`, size: 10 }
+                }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    // Step-by-Step Algorithm Data
+    var ALGO_STEPS = {
+      1: {
+        title: `Etapa 01 · Entrada da Lua Nova em 08/12/2026`,
+        body: `Em 08/12/2026 ocorre a entrada astronômica da Lua Nova (conjunção). Neste instante, a Lua alinha-se entre a Terra e o Sol com sua face iluminada voltada totalmente para longe da Terra, impossibilitando qualquer avistamento visual. No Talmud Babilônico (Rosh Hashanah 20b), este marco de ocultação antecede o estabelecimento civil do mês.`,
+        ref: `Referência: Talmud Babilônico, Rosh Hashanah 20b · Conjunção 08/12/2026`,
+        targetDay: 0
+      },
+      2: {
+        title: `Etapa 02 · Periélio (2 dias) e Apélio no Terceiro Dia Visível`,
+        body: `Após a conjunção em 08/12, o algoritmo acompanha a transição orbital: a Lua atravessa o intervalo inicial em velocidade de periélio (2 dias) e alcança o ponto de apélio no terceiro dia quando emerge no céu vespertino, permitindo às testemunhas observar o primeiro fio crescente e validar a visibilidade.`,
+        ref: `Referência: Rosh Hashanah 20b/24a · Dinâmica Periélio (2d) → Apélio (3º dia)`,
+        targetDay: 1
+      },
+      3: {
+        title: `Etapa 03 · Estabelecimento do 1º Dia em 09/12/2026 (Yom Rishon)`,
+        body: `Com a confirmação da visibilidade lunar (Kiddush HaChodesh), estabelece-se oficialmente o verdadeiro 1º dia do mês de Tebeth em 09/12/2026. Diferente de sistemas com dias fixos desconectados da Lua, a semana ordinal hebraica começa exatamente neste 1º dia com Yom Rishon (Primeiro Dia).`,
+        ref: `Referência: Sefaria (Rosh Hashanah 24a) & Hebrew Podcasts · Dia 1 = 09/12/2026`,
+        targetDay: 1
+      },
+      4: {
+        title: `Etapa 04 · Divisão dos 4 Shabbats nos Dias 7, 14, 21 e 28`,
+        body: `Como a contagem semanal inicia em Yom Rishon no Dia 1 (09/12), cada ciclo de sete dias fecha invariavelmente no Shabbat: 1º Shabbat no Dia 7 (15/12/2026), 2º Shabbat no Dia 14 (22/12/2026), 3º Shabbat no Dia 21 (29/12/2026) e 4º Shabbat no Dia 28 (05/01/2027).`,
+        ref: `Referência: Modelo Gilead & Estrutura Semanal Ordinal (Dias 7, 14, 21 e 28)`,
+        targetDay: 7
+      },
+      5: {
+        title: `Etapa 05 · Contagem Estrita de 29 Dias até 06/01/2027`,
+        body: `Após o 4º Shabbat no Dia 28 (05/01/2027), resta exatamente 1 dia de transição lunar para completar a órbita de Tebeth: o Dia 29 em 06/01/2027, coincidindo com a entrada da próxima Lua Nova e encerrando o calendário de 29 dias antes do mês seguinte.`,
+        ref: `Referência: Molad de 29,5 dias (Rosh Hashanah 25a) · Fechamento em 06/01/2027`,
+        targetDay: 29
+      }
+    };
+
+    function selectAlgoStep(stepNum) {
+      activeAlgoStep = stepNum;
+      var btns = document.querySelectorAll(`[data-algo-step]`);
+      for (var i = 0; i < btns.length; i++) {
+        var b = btns[i];
+        b.classList.toggle(`is-active`, Number(b.getAttribute(`data-algo-step`)) === stepNum);
+      }
+      var data = ALGO_STEPS[stepNum];
+      if (!data) return;
+
+      var titleEl = document.getElementById(`algo-detail-title`);
+      var bodyEl = document.getElementById(`algo-detail-body`);
+      var refEl = document.getElementById(`algo-source-ref`);
+      if (titleEl) titleEl.textContent = data.title;
+      if (bodyEl) bodyEl.textContent = data.body;
+      if (refEl) refEl.textContent = data.ref;
+
+      renderAlgoDiagram(stepNum);
+    }
+
+    function syncAlgoToCalendar() {
+      var data = ALGO_STEPS[activeAlgoStep];
+      if (!data) return;
+      selectDay(data.targetDay);
+      var gridEl = document.getElementById(`tebeth-calendar-grid`);
+      if (gridEl) gridEl.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+    }
+
+    function renderAlgoDiagram(stepNum) {
+      var group = document.getElementById(`algo-nodes-group`);
+      if (!group) return;
+
+      var nodes = [
+        { x: 65,  step: 1, top: `08/12`, main: `Lua Nova`, sub: `Conjunção` },
+        { x: 175, step: 2, top: `Periélio/Apélio`, main: `2d → 3º dia`, sub: `Visibilidade` },
+        { x: 285, step: 3, top: `09/12`, main: `Dia 1`, sub: `Yom Rishon` },
+        { x: 395, step: 4, top: `7·14·21·28`, main: `4 Shabbats`, sub: `15/12 a 05/01` },
+        { x: 500, step: 5, top: `06/01/2027`, main: `Dia 29`, sub: `Próx. Lua Nova` }
+      ];
+
+      var html = ``;
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        var active = n.step === stepNum;
+        var fill = active ? `var(--primary)` : `var(--surface-container)`;
+        var stroke = active ? `var(--primary)` : `var(--tertiary)`;
+        var textCol = active ? `var(--on-primary)` : `var(--on-surface)`;
+        var labelCol = active ? `var(--primary)` : `var(--on-surface-variant)`;
+
+        html += `<g>
+          <text x="${n.x}" y="52" text-anchor="middle" fill="${labelCol}" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">${n.top}</text>
+          <circle cx="${n.x}" cy="95" r="${active ? 22 : 18}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+          <text x="${n.x}" y="99" text-anchor="middle" fill="${textCol}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">0${n.step}</text>
+          <text x="${n.x}" y="140" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">${n.main}</text>
+          <text x="${n.x}" y="158" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="10">${n.sub}</text>
+        </g>`;
+      }
+      group.innerHTML = html;
+    }
+
+    // Complete Ledger Table Rendering
+    function renderLedgerTable() {
+      var tbody = document.getElementById(`ledger-tbody`);
+      var searchInput = document.getElementById(`table-search`);
+      var filterSelect = document.getElementById(`table-filter`);
+      var countBadge = document.getElementById(`table-row-count`);
+      if (!tbody) return;
+
+      var query = searchInput ? searchInput.value.trim().toLowerCase() : ``;
+      var filter = filterSelect ? filterSelect.value : `all`;
+
+      var rowsHtml = ``;
+      var count = 0;
+
+      for (var i = 0; i < TEBETH_DAYS.length; i++) {
+        var d = TEBETH_DAYS[i];
+
+        if (filter === `shabbat` && !d.isShabbat) continue;
+        if (filter === `december` && d.gregMonth !== `december`) continue;
+        if (filter === `january` && d.gregMonth !== `january`) continue;
+        if (filter === `milestones` && !d.isMilestone) continue;
+
+        if (query) {
+          var haystack = `dia ${d.day} ${d.gregShort} ${d.gregFull} ${d.hebrewDay} ${d.phaseName} ${d.tag} ${d.ruleTitle}`.toLowerCase();
+          if (haystack.indexOf(query) === -1) continue;
+        }
+
+        count++;
+        var rowCls = d.day === selectedDayNum ? `is-row-selected` : ``;
+        var badgeCls = d.isShabbat ? `badge badge-brass` : (d.isToday ? `badge badge-mint` : `badge`);
+        var dayLabel = d.day === 0 ? `Dia 0 (Pré-Mês)` : `Dia ${String(d.day).padStart(2, `0`)} / 29`;
+
+        rowsHtml += `<tr class="${rowCls}" onclick="selectDay(${d.day})">
+          <td class="td-mono"><strong>${dayLabel}</strong></td>
+          <td class="td-mono">${d.gregFull}</td>
+          <td class="td-mono">${d.hebrewDay}</td>
+          <td>${d.phaseName} (${d.illumPct}%)</td>
+          <td class="td-mono">${d.synodicAge.toFixed(1).replace(`.`, `,`)}d / 29,5d</td>
+          <td><span class="${badgeCls}">${d.tag}</span></td>
+        </tr>`;
+      }
+
+      if (count === 0) {
+        rowsHtml = `<tr><td colspan="6" style="padding: var(--space-lg); text-align: center; color: var(--on-surface-variant);">Nenhum registro encontrado para esse filtro. Limpe a busca para visualizar os 29 dias de Tebeth.</td></tr>`;
+      }
+
+      tbody.innerHTML = rowsHtml;
+      if (countBadge) {
+        if (count === TEBETH_DAYS.length) {
+          countBadge.textContent = `Dia 0 + 29 dias exibidos`;
+        } else {
+          countBadge.textContent = `${count} ${count === 1 ? `registro exibido` : `registros exibidos`}`;
+        }
+      }
+    }
+
+    function resetTableFilters() {
+      var searchInput = document.getElementById(`table-search`);
+      var filterSelect = document.getElementById(`table-filter`);
+      if (searchInput) searchInput.value = ``;
+      if (filterSelect) filterSelect.value = `all`;
+      renderLedgerTable();
+    }
+
+    // Initialize everything on DOM ready
+    document.addEventListener(`DOMContentLoaded`, function() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      renderCalendarGrid();
+      updateInspector();
+      updateTickerHighlight();
+      setOrbitalDay(6.0, false);
+      renderAstroChart();
+      selectAlgoStep(1);
+      renderLedgerTable();
+    });
+  </script>
+</body>
+</html>
